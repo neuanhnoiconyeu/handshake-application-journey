@@ -83,4 +83,19 @@ Inspected Chromium at 1440, 768 and 390 CSS px. Evidence includes the tracker an
 
 The motion reference informed a normalized, sampled critically damped response for drawer travel, backdrop opacity and control transforms. The browser interpolates those values over the approved durations and reverses interrupted transitions from their current values. The dialog opens and closes through native semantics independently of animation completion. Reduced-motion behavior remains immediate. Browsers without CSS `linear()` easing use the existing cubic Bézier curve.
 
-**Stop gate.** P4 requires owner approval.
+### P3.2 drawer redesign
+
+The owner requested a visual revision of the P3 drawer. The new view uses a sticky identity header, compact action card, responsive milestone path, activity feed and a collapsed-by-default reporting form. The existing reducer, persistence, modal dismissal and focus restoration remain in place. Initial focus now goes to the named Close icon.
+
+| Scenario | Viewport | Before | After |
+|---|---:|---|---|
+| Assessment | 1440 × 900 | [Before](evidence/p3-2/before-assessment.png) | [After](evidence/p3-2/after-assessment.png) |
+| Interview | 1440 × 900 | [Before](evidence/p3-2/before-interview.png) | [After](evidence/p3-2/after-interview.png) |
+| Offer | 768 × 900 | [Before](evidence/p3-2/before-offer.png) | [After](evidence/p3-2/after-offer.png) |
+| Rejected | 390 × 844 | [Before](evidence/p3-2/before-rejected.png) | [After](evidence/p3-2/after-rejected.png) |
+
+[Mobile assessment](evidence/p3-2/after-mobile-action.png) also shows the vertical milestones and action card. The local preview remains [localhost port 5173](http://localhost:5173/).
+
+**Verification PASS.** Lint, formatting, typecheck and the production build passed. All 33 Vitest and 16 Chromium tests passed, including the reporting disclosure, draft retention, focus trap and rapid drawer reversal. The collapsed comparison views fit their tested viewports without horizontal overflow. The expanded form remained scrollable at 320 px portrait and 844 × 390 landscape. Screen-reader and cross-browser checks remain open.
+
+**Stop gate.** P3.2 awaits owner visual approval before P4.

@@ -18,6 +18,14 @@ The `ui-ux-pro-max` productivity dashboard search returned flat design guidance 
 
 Show “Awaiting update” for an unknown stage and “No reminder” if none is scheduled. Provide recovery copy for a missing application link, a no-match filter, an empty tracker, unavailable storage and invalid transitions. Show “You’re caught up” in an empty notifications view.
 
+## P3.2 drawer presentation
+
+The sticky identity header groups the fictional initials avatar, 24 px role title, company, location, current stage and compact date. Initial focus goes to the named Close icon button. Keyboard focus retains the shared visible indicator.
+
+The next-action card leads with the task, deadline and completion control, with explicit source attribution. The milestone rail shows recorded events with dates and a distinct current node. It switches to a vertical path when space is tight or more than three milestones are recorded. The activity feed uses plain-language event titles and keeps source attribution. Deadlines show local time and zone, while history uses calendar dates and retains full timestamps in markup.
+
+The stage-update form starts collapsed. Collapsing it retains the draft while making the controls inert, and reopening reverses any in-progress reveal. Drawer, backdrop and local feedback reuse the existing motion tokens and critically damped curve. Reduced motion bypasses the transitions.
+
 ## Accessibility requirements and future checks
 
 | Area | Acceptance target |

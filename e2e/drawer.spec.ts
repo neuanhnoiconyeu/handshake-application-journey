@@ -36,9 +36,7 @@ test("the drawer settles monotonically and can reopen during a dismissal", async
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(
-    drawer.getByRole("heading", { name: "Platform Intern" }),
-  ).toBeFocused();
+  await expect(drawer.getByRole("button", { name: "Close" })).toBeFocused();
   await expect(drawer).toHaveCSS("transform", "none");
   await expect
     .poll(() =>
@@ -87,15 +85,14 @@ test("drawer traps focus and preserves tracker context through all dismissal met
   const drawer = page.getByRole("dialog");
   const close = drawer.getByRole("button", { name: "Close" });
   await trigger.click();
-  await expect(
-    drawer.getByRole("heading", { name: "Platform Intern" }),
-  ).toBeFocused();
+  await expect(close).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await expect(
-    drawer.getByRole("button", { name: "Record update" }),
+    drawer.getByRole("button", { name: "Record a stage update" }),
   ).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(close).toBeFocused();
+  await expect(close).toHaveCSS("outline-style", "solid");
   await page.keyboard.press("Escape");
   await expect(drawer).not.toBeVisible();
   await expect(trigger).toBeFocused();
@@ -125,9 +122,12 @@ test("assessment completion and self-reported progress stay synchronized across 
   const progress = drawer.getByRole("region", { name: "Recruitment progress" });
   const history = drawer.getByRole("region", { name: "Application history" });
   await expect(progress.getByRole("listitem")).toHaveText([
-    "Applied",
-    "AssessmentCurrent",
+    /^Applied/,
+    /^Assessment/,
   ]);
+  await expect(progress.locator('[aria-current="step"]')).toContainText(
+    "Assessment",
+  );
   await expect(history.getByText(/System/)).toBeVisible();
   await expect(history.getByText(/Simulated employer update/)).toBeVisible();
   await expect(
@@ -137,6 +137,7 @@ test("assessment completion and self-reported progress stay synchronized across 
   await expect(drawer.getByText(/^Completed/)).toBeVisible();
   await expect(current.getByText("Assessment", { exact: true })).toBeVisible();
 
+  await drawer.getByRole("button", { name: "Record a stage update" }).click();
   const stage = drawer.getByLabel("Recruitment stage");
   await stage.selectOption("INTERVIEW");
   await drawer
@@ -176,10 +177,13 @@ test("tablet and mobile display repeated rounds, offers and distinct closed outc
     .getByRole("button", { name: /View application.*Lumen Grove/ })
     .click();
   await expect(progress.getByRole("listitem")).toHaveText([
-    "Applied",
-    "Interview · Round 1",
-    "Interview · Round 2Current",
+    /^Applied/,
+    /^Interview · Round 1/,
+    /^Interview · Round 2/,
   ]);
+  await expect(
+    drawer.getByText("Advanced to interview round 2", { exact: true }),
+  ).toBeVisible();
   await close.click();
   await page
     .getByRole("button", { name: /View application.*Parcel Finch/ })
@@ -205,6 +209,7 @@ test("tablet and mobile display repeated rounds, offers and distinct closed outc
   await page
     .getByRole("button", { name: /View application.*Cedar Circuit/ })
     .click();
+  await drawer.getByRole("button", { name: "Record a stage update" }).click();
   await drawer.getByLabel("Recruitment stage").selectOption("WITHDRAWN");
   await drawer.getByRole("button", { name: "Record update" }).click();
   await expect(
@@ -213,4 +218,28 @@ test("tablet and mobile display repeated rounds, offers and distinct closed outc
   await expect(
     drawer.getByRole("button", { name: "Record update" }),
   ).toHaveCount(0);
+});
+
+test("the reporting disclosure reverses immediately and preserves a draft", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: /View application.*Juniper Forge/ })
+    .click();
+  const drawer = page.getByRole("dialog");
+  const toggle = drawer.getByRole("button", { name: "Record a stage update" });
+  const stage = drawer.getByRole("combobox", { name: "Recruitment stage" });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(stage).toHaveCount(0);
+  await toggle.click();
+  await stage.selectOption("INTERVIEW");
+  await toggle.press("Space");
+  await expect(stage).toHaveCount(0);
+  await toggle.press("Space");
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(stage).toHaveValue("INTERVIEW");
+  await expect(
+    drawer.getByRole("spinbutton", { name: "Interview round" }),
+  ).toHaveValue("1");
 });
