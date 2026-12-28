@@ -1,3 +1,7 @@
+import { useRef } from "react";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { settle } from "../ui/motion";
 import type { Application, Stage, StageEvent } from "../domain/types";
 import { Icon } from "../ui/Icon";
 import { stageLabels } from "../tracker/trackerView";
@@ -83,6 +87,10 @@ export function ActionCards({
   onComplete: (id: string) => void;
   closed: boolean;
 }) {
+  const reduced = useReducedMotion();
+  const initialStates = useRef(
+    new Map(actions.map(({ id, state }) => [id, state])),
+  );
   if (actions.length === 0) {
     return (
       <div className={styles.emptyAction}>
@@ -130,7 +138,19 @@ export function ActionCards({
             )}
             <p>{sourceLabels[action.source]}</p>
             {action.state !== "open" && (
-              <p className={styles.actionState} key={action.state}>
+              <m.p
+                className={styles.actionState}
+                key={action.state}
+                initial={
+                  reduced ||
+                  initialStates.current.get(action.id) === action.state
+                    ? false
+                    : { opacity: 0.55, scale: 0.97 }
+                }
+                style={{ transformOrigin: "left center" }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={reduced ? { duration: 0 } : settle("fast")}
+              >
                 {action.state === "completed" ? "Completed" : "Cancelled"}
                 {action.completedAt && (
                   <>
@@ -138,7 +158,7 @@ export function ActionCards({
                     · <DateLabel value={action.completedAt} />
                   </>
                 )}
-              </p>
+              </m.p>
             )}
           </div>
           {action.state === "open" && (
@@ -158,6 +178,8 @@ export function ActionCards({
 }
 
 export function Milestones({ events }: { events: Application["events"] }) {
+  const initialCount = useRef(events.length);
+  const reduced = useReducedMotion();
   return (
     <ol
       role="list"
@@ -167,8 +189,20 @@ export function Milestones({ events }: { events: Application["events"] }) {
       {events.map((event, index) => {
         const current = index === events.length - 1;
         return (
-          <li key={event.id} aria-current={current ? "step" : undefined}>
-            <span className={styles.node} key={String(current)}>
+          <m.li
+            key={event.id}
+            aria-current={current ? "step" : undefined}
+            layout={!reduced && events.length !== 4 ? "position" : false}
+            layoutDependency={events.length}
+            initial={
+              !reduced && index >= initialCount.current
+                ? { opacity: 0.6, y: 4 }
+                : false
+            }
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduced ? { duration: 0 } : settle("standard")}
+          >
+            <span className={styles.node}>
               <Icon name={current ? stageIcons[event.to] : "check"} size={14} />
             </span>
             <span className={styles.milestoneName}>
@@ -180,7 +214,7 @@ export function Milestones({ events }: { events: Application["events"] }) {
             <span className="visuallyHidden">
               {current ? "Current" : "Recorded"}
             </span>
-          </li>
+          </m.li>
         );
       })}
     </ol>
@@ -188,10 +222,21 @@ export function Milestones({ events }: { events: Application["events"] }) {
 }
 
 export function ActivityFeed({ events }: { events: Application["events"] }) {
+  const initialCount = useRef(events.length);
+  const reduced = useReducedMotion();
   return (
     <ol role="list" className={styles.history}>
-      {events.map((event) => (
-        <li key={event.id}>
+      {events.map((event, index) => (
+        <m.li
+          key={event.id}
+          initial={
+            !reduced && index >= initialCount.current
+              ? { opacity: 0.6, y: 5 }
+              : false
+          }
+          animate={{ opacity: 1, y: 0 }}
+          transition={reduced ? { duration: 0 } : settle("standard")}
+        >
           <span className={styles.historyIcon}>
             <Icon name={stageIcons[event.to]} size={15} />
           </span>
@@ -207,7 +252,7 @@ export function ActivityFeed({ events }: { events: Application["events"] }) {
             </p>
             {event.note && <p>{event.note}</p>}
           </div>
-        </li>
+        </m.li>
       ))}
     </ol>
   );

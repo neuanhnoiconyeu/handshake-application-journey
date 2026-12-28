@@ -1,5 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { fade } from "../ui/motion";
 import { resolveApplication, selectUnread } from "../domain/selectors";
 import { ApplicationDrawer } from "../detail/ApplicationDrawer";
 import { NotificationCenter } from "../notifications/NotificationCenter";
@@ -116,6 +119,7 @@ function AppHeader({
 
 export function App() {
   const { snapshot, storageStatus, dispatch } = useJourney();
+  const reduced = useReducedMotion();
   const [screen, setScreen] = useState(
     () => readRoute(window.location.hash).screen,
   );
@@ -285,7 +289,12 @@ export function App() {
             The saved demo could not be loaded. The starting data is shown.
           </p>
         )}
-        <div hidden={screen !== "tracker"}>
+        <m.div
+          hidden={screen !== "tracker"}
+          initial={false}
+          animate={{ opacity: screen === "tracker" ? 1 : 0.93 }}
+          transition={reduced || detail ? { duration: 0 } : fade}
+        >
           {screen === "tracker" && navigationError && (
             <p role="alert" className={styles.storageNotice}>
               {navigationError}
@@ -296,8 +305,13 @@ export function App() {
             onReset={reset}
             onOpenDetails={openDetails}
           />
-        </div>
-        <div hidden={screen !== "notifications"}>
+        </m.div>
+        <m.div
+          hidden={screen !== "notifications"}
+          initial={false}
+          animate={{ opacity: screen === "notifications" ? 1 : 0.93 }}
+          transition={reduced ? { duration: 0 } : fade}
+        >
           <NotificationCenter
             snapshot={snapshot}
             active={screen === "notifications"}
@@ -306,7 +320,7 @@ export function App() {
             onOpenReminder={(id) => openDetails(id, null)}
             error={screen === "notifications" ? navigationError : undefined}
           />
-        </div>
+        </m.div>
         <DemoControls onReset={reset} />
       </main>
       {screen === "tracker" && detail && (

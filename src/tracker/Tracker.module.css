@@ -122,7 +122,6 @@
 }
 
 .search,
-.select,
 .control,
 .clear {
   display: inline-flex;
@@ -151,14 +150,12 @@
 }
 
 .search > svg,
-.select > svg,
 .control > svg {
   flex: none;
   color: var(--text-accent);
 }
 
-.search input,
-.select select {
+.search input {
   min-width: 0;
   width: 100%;
   background: none;
@@ -171,61 +168,26 @@
   color: var(--text-secondary);
 }
 
-.search:focus-within,
-.select:focus-within {
+.search:focus-within {
   outline: var(--focus-width) solid var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
 
-.search input:focus-visible,
-.select select:focus-visible {
+.search input:focus-visible {
   outline: 0;
 }
 
-.select {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  min-width: 0;
-  padding-inline: 0;
-}
-
-.select > svg:first-child {
-  margin-inline-start: var(--space-12);
-}
-.select > svg:last-child {
-  margin-inline-end: var(--space-12);
-}
-
-.select select {
-  position: relative;
-  grid-column: 1 / -1;
-  grid-row: 1;
-  appearance: none;
-  min-height: calc(var(--control-height) - 2px);
-  padding-inline: var(--space-40) var(--space-32);
-}
-
-.select > svg {
-  grid-row: 1;
-  pointer-events: none;
-}
-
-.select > svg:first-child {
-  grid-column: 1;
-}
-.select > svg:last-child {
-  grid-column: 3;
-  transition: transform var(--motion-standard) var(--motion-settle);
+.stageFilter {
+  min-inline-size: 10rem;
 }
 
 .sort {
+  min-inline-size: 9.25rem;
   margin-inline-start: auto;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .control:not([aria-pressed="true"]):hover,
-  .select:hover,
   .clear:hover {
     background: var(--surface-hover);
   }
@@ -241,15 +203,6 @@
   .table tbody tr:hover {
     background: var(--surface-subtle);
   }
-}
-
-.select:has(select:open) {
-  background: var(--surface-selected);
-  border-color: var(--text-accent);
-}
-
-.select:has(select:open) > svg:last-child {
-  transform: rotate(180deg);
 }
 
 .control[aria-pressed="true"] {
@@ -276,8 +229,7 @@
 @media (prefers-reduced-motion: reduce) {
   .control:active,
   .control[aria-pressed="true"]:active,
-  .clear:active,
-  .select:has(select:open) > svg:last-child {
+  .clear:active {
     transform: none;
   }
 }
@@ -533,23 +485,10 @@
     max-width: none;
   }
 
-  .search input,
-  .select select {
+  .search input {
     font-size: var(--text-body);
   }
 
-  .select select {
-    padding-inline: calc(var(--space-40) - var(--space-4))
-      calc(var(--space-32) - var(--space-4));
-  }
-
-  .select > svg:first-child {
-    margin-inline-start: var(--space-8);
-  }
-
-  .select > svg:last-child {
-    margin-inline-end: var(--space-8);
-  }
   .sort {
     margin-inline-start: 0;
   }

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { chooseOption } from "./select";
 
 test("the drawer settles monotonically and can reopen during a dismissal", async ({
   page,
@@ -77,8 +78,8 @@ test("drawer traps focus and preserves tracker context through all dismissal met
   const stage = page.getByRole("combobox", { name: "Recruitment stage" });
   const sort = page.getByRole("combobox", { name: "Sort by last updated" });
   await search.fill("Juniper");
-  await stage.selectOption("ASSESSMENT");
-  await sort.selectOption("oldest");
+  await chooseOption(page, stage, "Assessment");
+  await chooseOption(page, sort, "Oldest first");
   const trigger = page.getByRole("button", {
     name: /View application.*Juniper Forge/,
   });
@@ -97,8 +98,8 @@ test("drawer traps focus and preserves tracker context through all dismissal met
   await expect(drawer).not.toBeVisible();
   await expect(trigger).toBeFocused();
   await expect(search).toHaveValue("Juniper");
-  await expect(stage).toHaveValue("ASSESSMENT");
-  await expect(sort).toHaveValue("oldest");
+  await expect(stage).toHaveText("Assessment");
+  await expect(sort).toHaveText("Oldest first");
   await trigger.click();
   await page.mouse.click(12, 200);
   await expect(drawer).not.toBeVisible();
@@ -138,8 +139,8 @@ test("assessment completion and self-reported progress stay synchronized across 
   await expect(current.getByText("Assessment", { exact: true })).toBeVisible();
 
   await drawer.getByRole("button", { name: "Record a stage update" }).click();
-  const stage = drawer.getByLabel("Recruitment stage");
-  await stage.selectOption("INTERVIEW");
+  const stage = drawer.getByRole("combobox", { name: "Recruitment stage" });
+  await chooseOption(page, stage, "Interview");
   await drawer
     .getByLabel("Update date and time (UTC)")
     .fill("2027-01-01T15:00:00");
@@ -210,7 +211,11 @@ test("tablet and mobile display repeated rounds, offers and distinct closed outc
     .getByRole("button", { name: /View application.*Cedar Circuit/ })
     .click();
   await drawer.getByRole("button", { name: "Record a stage update" }).click();
-  await drawer.getByLabel("Recruitment stage").selectOption("WITHDRAWN");
+  await chooseOption(
+    page,
+    drawer.getByRole("combobox", { name: "Recruitment stage" }),
+    "Withdrawn",
+  );
   await drawer.getByRole("button", { name: "Record update" }).click();
   await expect(
     drawer.getByRole("region", { name: "Current stage" }),
@@ -233,12 +238,12 @@ test("the reporting disclosure reverses immediately and preserves a draft", asyn
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(stage).toHaveCount(0);
   await toggle.click();
-  await stage.selectOption("INTERVIEW");
+  await chooseOption(page, stage, "Interview");
   await toggle.press("Space");
   await expect(stage).toHaveCount(0);
   await toggle.press("Space");
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await expect(stage).toHaveValue("INTERVIEW");
+  await expect(stage).toHaveText("Interview");
   await expect(
     drawer.getByRole("spinbutton", { name: "Interview round" }),
   ).toHaveValue("1");

@@ -144,15 +144,8 @@
   display: grid;
   gap: var(--space-24);
   container-type: inline-size;
+  isolation: isolate;
   padding: var(--space-16) var(--space-24) var(--space-32);
-}
-.drawer[open] .content {
-  animation: revealContent var(--motion-emphasized) var(--motion-settle) both;
-}
-@keyframes revealContent {
-  from {
-    opacity: 0.83;
-  }
 }
 .section {
   min-width: 0;
@@ -217,7 +210,6 @@
 .actionCopy .actionState {
   color: var(--text-accent);
   font-weight: 650;
-  animation: settleFeedback var(--motion-standard) var(--motion-settle);
 }
 
 .milestones,
@@ -247,10 +239,18 @@
   inset: 1.65rem auto calc(-1 * var(--space-12)) 0.84rem;
   inline-size: 1px;
   background: var(--border-control);
+  opacity: 1;
+  transition: opacity var(--motion-standard) var(--motion-ease);
 }
 .milestones li + li::after,
 .history li + li::after {
   inset-block-start: 2.4rem;
+}
+@starting-style {
+  .milestones li:not(:last-child)::after,
+  .history li:not(:last-child)::after {
+    opacity: 0;
+  }
 }
 .node,
 .historyIcon {
@@ -261,10 +261,14 @@
 }
 .node {
   grid-row: span 2;
+  transition:
+    background-color var(--motion-standard) var(--motion-ease),
+    color var(--motion-standard) var(--motion-ease);
 }
 .milestoneName {
   font-weight: 650;
   align-self: center;
+  transition: color var(--motion-standard) var(--motion-ease);
 }
 .milestones time {
   grid-column: 2;
@@ -272,7 +276,6 @@
 .milestones [aria-current] .node {
   background: var(--brand-surface);
   color: var(--text-on-brand);
-  animation: settleFeedback var(--motion-standard) var(--motion-settle);
 }
 .milestones [aria-current] .milestoneName {
   color: var(--text-accent);
@@ -343,7 +346,7 @@
   opacity: 0;
   transition:
     grid-template-rows var(--motion-standard) var(--motion-settle),
-    opacity var(--motion-fast) var(--motion-ease);
+    opacity var(--motion-standard) var(--motion-settle);
 }
 .formReveal[data-expanded="true"] {
   grid-template-rows: 1fr;
@@ -365,7 +368,6 @@
   font-size: var(--text-label);
 }
 .form input,
-.form select,
 .button,
 .primary {
   min-block-size: var(--control-height);
@@ -421,13 +423,6 @@
   flex-wrap: wrap;
   gap: var(--space-8);
 }
-@keyframes settleFeedback {
-  from {
-    opacity: 0.45;
-    transform: scale(0.92);
-  }
-}
-
 @media (width < 48rem) {
   .drawer {
     border: 0;
@@ -442,10 +437,5 @@
   .drawer::backdrop,
   .formReveal {
     transition: none;
-  }
-  .drawer[open] .content,
-  .milestones [aria-current] .node,
-  .actionCopy .actionState {
-    animation: none;
   }
 }

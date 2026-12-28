@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { chooseOption } from "./select";
 import { createSeed } from "../src/data/seed";
 import { STORAGE_KEY } from "../src/data/storage";
 
@@ -27,9 +28,11 @@ test("simulated assessment opens the right drawer, persists and resets", async (
 
   const search = page.getByRole("searchbox");
   await search.fill("Juniper");
-  await page
-    .getByRole("combobox", { name: "Sort by last updated" })
-    .selectOption("oldest");
+  await chooseOption(
+    page,
+    page.getByRole("combobox", { name: "Sort by last updated" }),
+    "Oldest first",
+  );
   await notifications.click();
   const heading = page.getByRole("heading", {
     name: "Notifications",
@@ -74,7 +77,7 @@ test("simulated assessment opens the right drawer, persists and resets", async (
   await expect(search).toHaveValue("Juniper");
   await expect(
     page.getByRole("combobox", { name: "Sort by last updated" }),
-  ).toHaveValue("oldest");
+  ).toHaveText("Oldest first");
   await expect(notifications).toHaveAccessibleName("Notifications");
 
   await page.reload();

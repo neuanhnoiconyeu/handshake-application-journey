@@ -57,12 +57,21 @@
   border-block-end: var(--border);
 }
 .filter {
+  position: relative;
+  isolation: isolate;
   border-color: transparent;
   color: var(--text-secondary);
 }
 .filter[aria-pressed="true"] {
-  background: var(--surface-selected);
   color: var(--text-accent);
+}
+.indicator {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-control);
+  background: var(--surface-selected);
+  pointer-events: none;
 }
 @media (hover: hover) and (pointer: fine) {
   .secondary:not([aria-disabled="true"]):hover,
@@ -107,19 +116,11 @@
   background: var(--surface-panel);
   transition:
     background-color var(--motion-standard) var(--motion-ease),
-    border-color var(--motion-standard) var(--motion-ease),
-    opacity var(--motion-standard) var(--motion-settle),
-    transform var(--motion-standard) var(--motion-settle);
+    border-color var(--motion-standard) var(--motion-ease);
 }
 .item[data-unread="true"] {
   background: var(--surface-hover);
   border-color: var(--border-control);
-}
-@starting-style {
-  .item[data-arriving="true"] {
-    opacity: 0;
-    transform: translateY(0.4rem);
-  }
 }
 .itemButton {
   display: grid;

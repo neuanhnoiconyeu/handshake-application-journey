@@ -1,6 +1,10 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import type { Snapshot, Stage } from "../domain/types";
 import { Icon } from "../ui/Icon";
+import { SelectControl } from "../ui/SelectControl";
+import { settle } from "../ui/motion";
 import {
   defaultFilters,
   stageFilters,
@@ -79,6 +83,11 @@ function NextAction({
   );
 }
 
+const sortOptions = [
+  { value: "newest", label: "Newest first" },
+  { value: "oldest", label: "Oldest first" },
+] as const;
+
 type OpenDetails = (id: string, trigger: HTMLButtonElement) => void;
 
 function TrackerTable({
@@ -86,12 +95,16 @@ function TrackerTable({
   sort,
   demoClock,
   onOpenDetails,
+  animateNew,
 }: {
   rows: TrackerRow[];
   sort: "newest" | "oldest";
   demoClock: string;
   onOpenDetails: OpenDetails | undefined;
+  animateNew: boolean;
 }) {
+  const reduced = useReducedMotion();
+  const rowOrder = rows.map(({ application }) => application.id).join("|");
   return (
     <table
       className={styles.table}
@@ -129,7 +142,19 @@ function TrackerTable({
         {rows.map((row) => {
           const { application, employer, latest } = row;
           return (
-            <tr key={application.id} role="row">
+            <m.tr
+              key={application.id}
+              role="row"
+              layout={reduced ? false : "position"}
+              layoutDependency={rowOrder}
+              initial={animateNew && !reduced ? { opacity: 0.82 } : false}
+              animate={{ opacity: 1 }}
+              transition={
+                reduced
+                  ? { duration: 0 }
+                  : { ...settle("standard"), layout: settle("standard") }
+              }
+            >
               <th scope="row" role="rowheader" className={styles.company}>
                 <span className={styles.companyWrap}>
                   <span aria-hidden="true" className={styles.companyTile}>
@@ -182,7 +207,7 @@ function TrackerTable({
                 </span>
                 <NextAction row={row} demoClock={demoClock} />
               </td>
-            </tr>
+            </m.tr>
           );
         })}
       </tbody>
@@ -201,6 +226,10 @@ export function Tracker({
 }) {
   const [filters, setFilters] = useState(defaultFilters);
   const searchInput = useRef<HTMLInputElement>(null);
+  const didRender = useRef(false);
+  useEffect(() => {
+    didRender.current = true;
+  }, []);
   const { counts, rows, total } = trackerView(snapshot, filters);
   const hasFilters =
     filters.query !== "" || filters.stage !== "ALL" || filters.actionOnly;
@@ -270,26 +299,16 @@ export function Tracker({
             />
           </label>
 
-          <label className={styles.select}>
-            <Icon name="filter" />
-            <span className="visuallyHidden">Recruitment stage</span>
-            <select
-              value={filters.stage}
-              onChange={(event) => {
-                const selected = stageFilters.find(
-                  ({ value }) => value === event.currentTarget.value,
-                );
-                if (selected) setFilters({ ...filters, stage: selected.value });
-              }}
-            >
-              {stageFilters.map(({ value, label }) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-            <Icon name="chevron" size={14} />
-          </label>
+          <SelectControl
+            label="Recruitment stage"
+            className={styles.stageFilter}
+            icon="filter"
+            value={filters.stage}
+            options={stageFilters}
+            onChange={(stage) =>
+              setFilters((current) => ({ ...current, stage }))
+            }
+          />
 
           <button
             type="button"
@@ -303,26 +322,14 @@ export function Tracker({
             Action needed
           </button>
 
-          <label className={`${styles.select} ${styles.sort}`}>
-            <Icon name="sort" />
-            <span className="visuallyHidden">Sort by last updated</span>
-            <select
-              value={filters.sort}
-              onChange={(event) =>
-                setFilters({
-                  ...filters,
-                  sort:
-                    event.currentTarget.value === "oldest"
-                      ? "oldest"
-                      : "newest",
-                })
-              }
-            >
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-            </select>
-            <Icon name="chevron" size={14} />
-          </label>
+          <SelectControl
+            label="Sort by last updated"
+            icon="sort"
+            className={styles.sort}
+            value={filters.sort}
+            options={sortOptions}
+            onChange={(sort) => setFilters((current) => ({ ...current, sort }))}
+          />
 
           {hasFilters && (
             <button
@@ -339,6 +346,7 @@ export function Tracker({
           <TrackerTable
             onOpenDetails={onOpenDetails}
             rows={rows}
+            animateNew={didRender.current}
             sort={filters.sort}
             demoClock={snapshot.demoClock}
           />

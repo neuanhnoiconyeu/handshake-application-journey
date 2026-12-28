@@ -1,0 +1,90 @@
+.trigger {
+  min-block-size: var(--control-height);
+  inline-size: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border: var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  font-size: var(--text-label);
+  font-weight: 570;
+  text-align: start;
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+.trigger > svg {
+  color: var(--text-accent);
+  flex: none;
+}
+.trigger[aria-expanded="true"] {
+  background: var(--surface-selected);
+  border-color: var(--text-accent);
+}
+.chevron {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: var(--text-accent);
+  transition: transform var(--motion-standard) var(--motion-settle);
+}
+.trigger[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+.value {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.popup {
+  position: fixed;
+  z-index: 4;
+  inset: auto;
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius-panel);
+  color: var(--text-primary);
+  background: var(--surface-panel);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 15%, transparent);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.popup[aria-hidden="true"] {
+  pointer-events: none;
+}
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-block-size: var(--control-height);
+  padding: var(--space-8);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  font-size: var(--text-label);
+}
+.option svg {
+  flex: none;
+}
+.option[aria-selected="true"] {
+  color: var(--text-accent);
+  font-weight: 670;
+}
+.option[data-active="true"],
+.option:hover {
+  background: var(--surface-selected);
+}
+@media (hover: hover) and (pointer: fine) {
+  .trigger:not([aria-expanded="true"]):hover {
+    background: var(--surface-hover);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trigger[aria-expanded="true"] .chevron {
+    transform: none;
+  }
+}

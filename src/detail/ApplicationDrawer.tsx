@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { useJourney } from "../app/store";
 import { latestEvent } from "../domain/selectors";
 import { isTerminal } from "../domain/transitions";
 import { stageSchema } from "../domain/types";
-import type { Application } from "../domain/types";
+import type { Application, Stage } from "../domain/types";
 import { StatusChip } from "../tracker/Tracker";
 import { stageLabels } from "../tracker/trackerView";
 import { Icon } from "../ui/Icon";
+import { SelectControl } from "../ui/SelectControl";
+import { settle } from "../ui/motion";
 import {
   ActionCards,
   ActivityFeed,
@@ -18,10 +22,28 @@ import {
 import styles from "./ApplicationDrawer.module.css";
 import { FollowUpReminder } from "./FollowUpReminder";
 
+const reportStages = stageSchema.options
+  .filter((stage) => stage !== "SAVED")
+  .map((stage) => ({ value: stage, label: stageLabels[stage] }));
+
+function drawerPart(
+  reduced: boolean | null,
+  delay: number,
+  y: number,
+  preset: "standard" | "emphasized" = "standard",
+) {
+  return {
+    initial: reduced ? (false as const) : { opacity: 0.88, y },
+    animate: { opacity: 1, y: 0 },
+    transition: reduced ? { duration: 0 } : settle(preset, delay),
+  };
+}
+
 function ReportForm({ application }: { application: Application }) {
   const { dispatch, error, snapshot } = useJourney();
   const [expanded, setExpanded] = useState(false);
-  const [stage, setStage] = useState("");
+  const [stage, setStage] = useState<Stage | "">("");
+  const [stageMissing, setStageMissing] = useState(false);
   const [submittedAtCount, setSubmittedAtCount] = useState<number>();
   const saved =
     submittedAtCount !== undefined &&
@@ -31,7 +53,11 @@ function ReportForm({ application }: { application: Application }) {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
     const parsed = stageSchema.safeParse(stage);
-    if (!parsed.success) return;
+    if (!parsed.success) {
+      setStageMissing(true);
+      document.getElementById("report-stage")?.focus();
+      return;
+    }
     const value = String(values.get("occurredAt"));
     const occurredAt = new Date(`${value}Z`);
     if (Number.isNaN(occurredAt.getTime())) return;
@@ -79,26 +105,26 @@ function ReportForm({ application }: { application: Application }) {
               Record a fictional update received outside the prototype. It will
               be labeled self-reported.
             </p>
-            <label>
-              Recruitment stage
-              <select
-                required
-                value={stage}
-                onChange={(event) => {
-                  setStage(event.currentTarget.value);
-                  setSubmittedAtCount(undefined);
-                }}
-              >
-                <option value="">Choose a stage</option>
-                {stageSchema.options
-                  .filter((option) => option !== "SAVED")
-                  .map((option) => (
-                    <option key={option} value={option}>
-                      {stageLabels[option]}
-                    </option>
-                  ))}
-              </select>
-            </label>
+            <label htmlFor="report-stage">Recruitment stage</label>
+            <SelectControl
+              label="Recruitment stage"
+              id="report-stage"
+              options={reportStages}
+              value={stage}
+              placeholder="Choose a stage"
+              invalid={stageMissing}
+              {...(stageMissing ? { describedBy: "report-stage-error" } : {})}
+              onChange={(next) => {
+                setStage(next);
+                setStageMissing(false);
+                setSubmittedAtCount(undefined);
+              }}
+            />
+            {stageMissing && (
+              <p className={styles.error} role="alert" id="report-stage-error">
+                Choose a recruitment stage.
+              </p>
+            )}
             {stage === "INTERVIEW" && (
               <label>
                 Interview round
@@ -168,6 +194,7 @@ export function ApplicationDrawer({
     ({ id }) => id === application?.employerId,
   );
   const current = application ? latestEvent(application) : undefined;
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const element = dialog.current;
@@ -197,8 +224,10 @@ export function ApplicationDrawer({
   }
 
   return (
-    <dialog
+    <m.dialog
       ref={dialog}
+      layoutScroll
+      layoutRoot
       className={styles.drawer}
       aria-labelledby="detail-heading"
       onKeyDown={trapTab}
@@ -220,7 +249,7 @@ export function ApplicationDrawer({
       }}
     >
       <div className={styles.panel} key={request.sequence}>
-        <header className={styles.header}>
+        <m.header className={styles.header} {...drawerPart(reduced, 0, 0)}>
           <div className={styles.identity}>
             <span className={styles.avatar} aria-hidden="true">
               {employer?.initials ?? <Icon name="jobs" size={24} />}
@@ -272,12 +301,13 @@ export function ApplicationDrawer({
             <Icon name="info" size={13} />
             Prototype with made-up data
           </p>
-        </header>
+        </m.header>
         {application && current ? (
           <div className={styles.content}>
-            <section
+            <m.section
               className={styles.section}
               aria-labelledby="detail-actions"
+              {...drawerPart(reduced, 0.045, 4)}
             >
               <h3 id="detail-actions" ref={actionsHeading} tabIndex={-1}>
                 Next actions
@@ -296,21 +326,23 @@ export function ApplicationDrawer({
                   }}
                 />
               </div>
-            </section>
-            <section
+            </m.section>
+            <m.section
               className={styles.section}
               aria-labelledby="detail-progress"
+              {...drawerPart(reduced, 0.085, 5)}
             >
               <h3 id="detail-progress">Recruitment progress</h3>
               <Milestones events={application.events} />
-            </section>
-            <section
+            </m.section>
+            <m.section
               className={styles.section}
               aria-labelledby="detail-history"
+              {...drawerPart(reduced, 0.085, 5, "emphasized")}
             >
               <h3 id="detail-history">Application history</h3>
               <ActivityFeed events={application.events} />
-            </section>
+            </m.section>
             <FollowUpReminder application={application} />
             <section className={styles.section} aria-labelledby="detail-report">
               <h3 id="detail-report" tabIndex={-1} className="visuallyHidden">
@@ -325,6 +357,6 @@ export function ApplicationDrawer({
           </p>
         )}
       </div>
-    </dialog>
+    </m.dialog>
   );
 }

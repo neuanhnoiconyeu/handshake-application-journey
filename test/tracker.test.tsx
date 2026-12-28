@@ -79,10 +79,8 @@ it("combines stage and action-needed filters and clears them with focus restorat
   tracker();
   fireEvent.click(screen.getByRole("button", { name: "Action needed" }));
   expect(companyNames()).toHaveLength(3);
-  fireEvent.change(
-    screen.getByRole("combobox", { name: "Recruitment stage" }),
-    { target: { value: "INTERVIEW" } },
-  );
+  fireEvent.click(screen.getByRole("combobox", { name: "Recruitment stage" }));
+  fireEvent.click(screen.getByRole("option", { name: "Interview" }));
   expect(companyNames()).toEqual([expect.stringContaining("Lumen Grove")]);
   fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
   expect(companyNames()).toHaveLength(8);
@@ -95,13 +93,12 @@ it("sorts update dates in either direction and groups all closed outcomes", () =
   const sortHeader = screen.getByRole("columnheader", { name: "Last updated" });
   expect(sortHeader.getAttribute("aria-sort")).toBe("descending");
   const newest = companyNames()[0];
-  fireEvent.change(sort, { target: { value: "oldest" } });
+  fireEvent.click(sort);
+  fireEvent.click(screen.getByRole("option", { name: "Oldest first" }));
   expect(sortHeader.getAttribute("aria-sort")).toBe("ascending");
   expect(companyNames()[0]).not.toBe(newest);
-  fireEvent.change(
-    screen.getByRole("combobox", { name: "Recruitment stage" }),
-    { target: { value: "CLOSED" } },
-  );
+  fireEvent.click(screen.getByRole("combobox", { name: "Recruitment stage" }));
+  fireEvent.click(screen.getByRole("option", { name: "Closed" }));
   expect(companyNames()).toEqual([
     expect.stringContaining("Meadow Signal"),
     expect.stringContaining("Ember Ridge"),

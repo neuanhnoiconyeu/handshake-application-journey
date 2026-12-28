@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { LayoutGroup, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { settle } from "../ui/motion";
 import { DateLabel, sourceLabels } from "../detail/DrawerContent";
 import {
   selectDueReminders,
@@ -23,8 +26,16 @@ function NotificationItem({
 }) {
   const { notice, employer, application, event, action } = item;
   const unread = notice.readAt === undefined;
+  const reduced = useReducedMotion();
   return (
-    <li className={styles.item} data-unread={unread} data-arriving={arriving}>
+    <m.li
+      className={styles.item}
+      data-unread={unread}
+      layout={reduced ? false : "position"}
+      initial={arriving && !reduced ? { opacity: 0, y: 7 } : false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={reduced ? { duration: 0 } : settle("standard")}
+    >
       <button
         className={styles.itemButton}
         type="button"
@@ -74,7 +85,7 @@ function NotificationItem({
           <Icon name="arrowRight" size={17} />
         </span>
       </button>
-    </li>
+    </m.li>
   );
 }
 
@@ -98,6 +109,7 @@ export function NotificationCenter({
   onMarkAll: () => void;
   error: string | undefined;
 }) {
+  const reduced = useReducedMotion();
   const [filter, setFilter] = useState<NoticeFilter>("all");
   const allFilter = useRef<HTMLButtonElement>(null);
   const seen = useRef(new Set(snapshot.notifications.map(({ id }) => id)));
@@ -148,18 +160,30 @@ export function NotificationCenter({
           aria-label="Filter notifications"
           className={styles.filters}
         >
-          {filters.map(({ id, label }) => (
-            <button
-              type="button"
-              key={id}
-              ref={id === "all" ? allFilter : undefined}
-              className={styles.filter}
-              aria-pressed={id === filter}
-              onClick={() => setFilter(id)}
-            >
-              {label}
-            </button>
-          ))}
+          <LayoutGroup id="inbox-category">
+            {filters.map(({ id, label }) => (
+              <button
+                type="button"
+                key={id}
+                ref={id === "all" ? allFilter : undefined}
+                className={styles.filter}
+                aria-pressed={id === filter}
+                onClick={() => setFilter(id)}
+              >
+                {id === filter && (
+                  <m.span
+                    aria-hidden="true"
+                    data-filter-indicator=""
+                    className={styles.indicator}
+                    {...(reduced ? {} : { layoutId: "selection" })}
+                    initial={false}
+                    transition={reduced ? { duration: 0 } : settle("fast")}
+                  />
+                )}
+                {label}
+              </button>
+            ))}
+          </LayoutGroup>
         </div>
         {error && (
           <p className={styles.error} role="alert">

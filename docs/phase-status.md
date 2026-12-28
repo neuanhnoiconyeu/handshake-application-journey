@@ -129,3 +129,24 @@ Verified development preview is [localhost port 5173](http://localhost:5173/). T
 **P5 after approval.** Run screen-reader and cross-browser checks for inbox, focus restoration, drawer and reminders. Audit storage recovery and privacy, test the full keyboard and small-screen journeys, and measure rendering on representative hardware before making any smoothness claims. Keep P5 and release work behind their approval gates.
 
 **Stop gate.** P4 is complete locally and awaits owner visual approval. P5 has not started.
+
+## P4.1 — Interaction and motion revision
+
+The owner requested a motion revision at baseline `3893070`. The tracker, Notifications and the approved P3.2 drawer use one shared select for stage filtering, sort and stage reporting. The current application snapshot, recruitment transitions, fixtures and storage are preserved. Motion for React handles spring movement and layout. CSS supports immediate control feedback, native dialog translation and reversible disclosure transitions. The [motion specification](motion-design-spec.md#p41--shared-motion-and-dropdowns) records the interaction timings, production bundle comparison and Chromium frame samples.
+
+### Engineering gate
+
+**PASS.** Lint, formatting, typecheck and the production build passed. All 38 Vitest and 24 Chromium tests passed, including the prior 21 browser scenarios and three new checks for select keyboard behavior, rapid sorting and reduced-motion drawer placement and dismissal. Existing scenarios verify notification read-state isolation, drawer reversal and focus restoration, reminder editing, and task and history consistency. The build retains two non-fatal Zod annotation warnings.
+
+### Experience gate
+
+**PENDING owner visual approval.** Reviewed the tracker, inbox and drawer at 1440, 768, 390 and 320 CSS px in Chromium. Browser checks covered keyboard selection, focus, viewport-bound popups, drawer dismissal, touch emulation, rapid category changes and reduced motion. The checkpoint walkthrough measured a 16.7 ms median and p95 frame gap, with one 33.3 ms gap and no Long Tasks. The measured gzip JavaScript increased by 55.82 kB. Review on physical devices, in additional browsers and with screen readers remains open.
+
+| Evidence | Link |
+|---|---|
+| Comparable interaction walkthroughs | [Before](evidence/p4-1/before-interactions.webm) · [After](evidence/p4-1/after-interactions.webm) |
+| Tracker selects | [1440 px stage](evidence/p4-1/desktop-stage.png) · [768 px sort](evidence/p4-1/tablet-sort.png) |
+| Drawer select and reflow | [390 px](evidence/p4-1/mobile-drawer.png) · [320 px](evidence/p4-1/reflow-drawer.png) |
+| Inbox | [Selected category and unread notice](evidence/p4-1/inbox-filter.png) |
+
+Verified development preview is [localhost port 5173](http://localhost:5173/). Stop for owner review. P5 has not started.

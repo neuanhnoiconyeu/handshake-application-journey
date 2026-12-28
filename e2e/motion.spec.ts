@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { chooseOption } from "./select";
 
-test("desktop controls, rows and the native picker give reversible feedback", async ({
+test("desktop controls, rows and the stage picker give reversible feedback", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -9,7 +10,7 @@ test("desktop controls, rows and the native picker give reversible feedback", as
   const row = page.getByRole("row", { name: /Juniper Forge/ });
   const action = page.getByRole("button", { name: "Action needed" });
   const stage = page.getByRole("combobox", { name: "Recruitment stage" });
-  const chevron = stage.locator("+ svg");
+  const chevron = stage.locator("span").last();
 
   await nav.hover();
   await expect(nav).toHaveCSS("text-decoration-color", "rgb(33, 87, 77)");
@@ -61,7 +62,7 @@ for (const { width, reduced } of [
       );
       await search.fill("");
       await action.tap();
-      await stage.selectOption("INTERVIEW");
+      await chooseOption(page, stage, "Interview");
       await expect(page.getByText("1 of 8 tracked")).toHaveCSS(
         "animation-duration",
         reduced ? "0s" : "0.12s",
