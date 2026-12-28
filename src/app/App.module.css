@@ -1,0 +1,8 @@
+.foundation {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
