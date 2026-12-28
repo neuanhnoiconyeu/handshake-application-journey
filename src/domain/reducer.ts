@@ -1,6 +1,6 @@
 import { assessmentScenario } from "../data/scenarios";
 import { createSeed } from "../data/seed";
-import { deriveStage } from "./selectors";
+import { deriveStage, resolveApplication } from "./selectors";
 import { isTerminal, transitionProblem } from "./transitions";
 import { stageSchema, timestampSchema } from "./types";
 import type { Application, Snapshot, Stage, StageEvent } from "./types";
@@ -17,6 +17,13 @@ export type JourneyCommand =
   | { type: "completeAction"; applicationId: string; actionId: string }
   | { type: "readNotice"; notificationId: string }
   | { type: "readAllNotices" }
+  | { type: "scheduleReminder"; applicationId: string; date: string }
+  | {
+      type: "finishReminder";
+      applicationId: string;
+      state: "dismissed" | "completed";
+    }
+  | { type: "advanceDemoDay" }
   | { type: "reset" };
 
 export type JourneyState = {
@@ -172,11 +179,16 @@ export function journeyReducer(
 
     case "readNotice":
     case "readAllNotices": {
-      if (
-        command.type === "readNotice" &&
-        !snapshot.notifications.some(({ id }) => id === command.notificationId)
-      ) {
-        return rejected(state, "Notification unavailable.");
+      if (command.type === "readNotice") {
+        const notice = snapshot.notifications.find(
+          ({ id }) => id === command.notificationId,
+        );
+        if (!notice || !resolveApplication(snapshot, notice.applicationId)) {
+          return rejected(
+            state,
+            "The application for this notification is unavailable.",
+          );
+        }
       }
 
       const notifications = snapshot.notifications.map((notice) => {
@@ -187,7 +199,80 @@ export function journeyReducer(
           ? { ...notice, readAt: snapshot.demoClock }
           : notice;
       });
-      return updated(state, { ...snapshot, notifications });
+      return notifications.every(
+        (notice, index) => notice === snapshot.notifications[index],
+      )
+        ? state
+        : updated(state, { ...snapshot, notifications });
+    }
+
+    case "scheduleReminder": {
+      const application = resolveApplication(snapshot, command.applicationId);
+      if (!application || isTerminal(deriveStage(application))) {
+        return rejected(
+          state,
+          "A reminder cannot be scheduled for this application.",
+        );
+      }
+      const dueAt = `${command.date}T00:00:00Z`;
+      if (
+        !timestampSchema.safeParse(dueAt).success ||
+        Date.parse(dueAt) <= Date.parse(snapshot.demoClock)
+      ) {
+        return rejected(
+          state,
+          "Choose a date after the current demo date (UTC).",
+        );
+      }
+      const reminder = application.reminder;
+      if (reminder?.state === "scheduled" && reminder.dueAt === dueAt) {
+        return updated(state, snapshot);
+      }
+      return updated(
+        state,
+        replaceApplication(snapshot, {
+          ...application,
+          reminder: {
+            id: reminder?.id ?? `reminder-${application.id}`,
+            applicationId: application.id,
+            dueAt,
+            createdAt:
+              reminder?.state === "scheduled"
+                ? reminder.createdAt
+                : snapshot.demoClock,
+            source: "self_reported",
+            state: "scheduled",
+          },
+        }),
+      );
+    }
+
+    case "finishReminder": {
+      const application = resolveApplication(snapshot, command.applicationId);
+      if (!application || application.reminder?.state !== "scheduled") {
+        return rejected(
+          state,
+          "There is no scheduled reminder for this application.",
+        );
+      }
+      return updated(
+        state,
+        replaceApplication(snapshot, {
+          ...application,
+          reminder: { ...application.reminder, state: command.state },
+        }),
+      );
+    }
+
+    case "advanceDemoDay": {
+      const next = new Date(Date.parse(snapshot.demoClock) + 86_400_000);
+      const demoClock = Number.isFinite(next.getTime())
+        ? next.toISOString()
+        : undefined;
+      if (!demoClock || !timestampSchema.safeParse(demoClock).success) {
+        return rejected(state, "The demo clock cannot advance further.");
+      }
+      return updated(state, { ...snapshot, demoClock });
     }
   }
 }

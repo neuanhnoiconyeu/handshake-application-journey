@@ -410,6 +410,17 @@
 .form .error {
   color: var(--status-red-text);
 }
+
+.reminderForm {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.reminderActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
 @keyframes settleFeedback {
   from {
     opacity: 0.45;

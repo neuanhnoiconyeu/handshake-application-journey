@@ -1,11 +1,31 @@
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
+import { resolveApplication, selectUnread } from "../domain/selectors";
 import { ApplicationDrawer } from "../detail/ApplicationDrawer";
+import { NotificationCenter } from "../notifications/NotificationCenter";
 import { Tracker } from "../tracker/Tracker";
 import { Icon } from "../ui/Icon";
+import { DemoControls } from "./DemoControls";
+import { readRoute } from "./routes";
+import type { Screen } from "./routes";
 import { useJourney } from "./store";
 import styles from "./App.module.css";
 
-function AppHeader() {
+type DetailRequest = {
+  id: string;
+  trigger: HTMLButtonElement | null;
+  sequence: number;
+};
+
+function AppHeader({
+  screen,
+  unread,
+  onNavigate,
+}: {
+  screen: Screen;
+  unread: number;
+  onNavigate: (screen: Screen, event: MouseEvent<HTMLAnchorElement>) => void;
+}) {
   return (
     <>
       <header className={styles.header}>
@@ -30,33 +50,65 @@ function AppHeader() {
               </span>
             </button>
             <a
-              className={styles.navActive}
+              className={styles.navLink}
               href="#applications-heading"
-              aria-current="page"
+              aria-current={screen === "tracker" ? "page" : undefined}
+              onClick={(event) => onNavigate("tracker", event)}
             >
               <Icon name="tracker" />
               Tracker
             </a>
-            <button
-              type="button"
-              disabled
-              className={styles.navUnavailable}
-              title="Notifications are planned for a later phase"
+            <a
+              className={styles.navLink}
+              href="#notifications"
+              aria-current={screen === "notifications" ? "page" : undefined}
+              aria-label={
+                unread === 0
+                  ? "Notifications"
+                  : `Notifications, ${unread} unread`
+              }
+              onClick={(event) => onNavigate("notifications", event)}
             >
-              <Icon name="bell" />
-              Notifications
-              <span className="visuallyHidden">
-                , unavailable in this phase
+              <span className={styles.navIcon}>
+                <Icon name="bell" />
+                <span
+                  aria-hidden="true"
+                  className={styles.badge}
+                  data-visible={unread > 0}
+                >
+                  {unread > 0 ? (unread > 99 ? "99+" : unread) : ""}
+                </span>
               </span>
-            </button>
+              Notifications
+            </a>
           </nav>
         </div>
       </header>
       <div className={styles.disclosure}>
-        <p>
-          <Icon name="info" size={16} />
-          Prototype with made-up data
-        </p>
+        <div className={styles.disclosureInner}>
+          <p>
+            <Icon name="info" size={16} />
+            Prototype with made-up data
+          </p>
+          <a
+            href="#demo-heading"
+            onClick={(event) => {
+              if (
+                event.ctrlKey ||
+                event.metaKey ||
+                event.altKey ||
+                event.shiftKey
+              )
+                return;
+              event.preventDefault();
+              const target = document.getElementById("demo-heading");
+              target?.scrollIntoView({ block: "start" });
+              target?.focus({ preventScroll: true });
+            }}
+          >
+            Prototype controls
+          </a>
+        </div>
       </div>
     </>
   );
@@ -64,19 +116,165 @@ function AppHeader() {
 
 export function App() {
   const { snapshot, storageStatus, dispatch } = useJourney();
-  const [detail, setDetail] = useState<{
-    id: string;
-    trigger: HTMLButtonElement;
-    sequence: number;
-  }>();
+  const [screen, setScreen] = useState(
+    () => readRoute(window.location.hash).screen,
+  );
+  const [detail, setDetail] = useState<DetailRequest>();
+  const [navigationError, setNavigationError] = useState<string>();
+  const scroll = useRef<Record<Screen, number>>({
+    tracker: 0,
+    notifications: 0,
+  });
+  const routeScreen = useRef(screen);
+  const pendingView = useRef<{ screen: Screen; focus: boolean }>(null);
+  const lastHash = useRef<string | undefined>(undefined);
+
+  useLayoutEffect(() => {
+    const next = pendingView.current;
+    if (next?.screen !== screen) return;
+    pendingView.current = null;
+    window.scrollTo(0, scroll.current[screen]);
+    if (next.focus) {
+      document
+        .getElementById(
+          screen === "tracker"
+            ? "applications-heading"
+            : "notifications-heading",
+        )
+        ?.focus({ preventScroll: true });
+    }
+  }, [screen]);
+
+  function changeScreen(next: Screen, focus: boolean) {
+    const current = routeScreen.current;
+    if (next !== current) {
+      scroll.current[current] = window.scrollY;
+      pendingView.current = { screen: next, focus };
+      routeScreen.current = next;
+      setScreen(next);
+    }
+  }
+
+  useEffect(() => {
+    function syncRoute() {
+      const hash = window.location.hash;
+      if (hash === lastHash.current) return;
+      lastHash.current = hash;
+      if (hash === "#main-content" || hash === "#demo-heading") return;
+      const route = readRoute(hash);
+      changeScreen(route.screen, route.applicationId === undefined);
+      if (route.applicationId === undefined) {
+        setNavigationError(undefined);
+        setDetail(undefined);
+        return;
+      }
+      const application = resolveApplication(snapshot, route.applicationId);
+      if (!application) {
+        setDetail(undefined);
+        setNavigationError(
+          "This application link is unavailable. Choose an application from the tracker.",
+        );
+        return;
+      }
+      setNavigationError(undefined);
+      setDetail((prior) => ({
+        id: application.id,
+        trigger: null,
+        sequence: (prior?.sequence ?? 0) + 1,
+      }));
+    }
+    syncRoute();
+    window.addEventListener("hashchange", syncRoute);
+    window.addEventListener("popstate", syncRoute);
+    return () => {
+      window.removeEventListener("hashchange", syncRoute);
+      window.removeEventListener("popstate", syncRoute);
+    };
+  }, [snapshot]);
+
+  function writeScreen(next: Screen) {
+    const hash = next === "tracker" ? "#tracker" : "#notifications";
+    if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+    lastHash.current = hash;
+  }
+
+  function navigate(next: Screen, event: MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    if (next === screen && next === "tracker") return;
+    event.preventDefault();
+    if (next === screen) return;
+    writeScreen(next);
+    setNavigationError(undefined);
+    setDetail(undefined);
+    changeScreen(next, true);
+  }
+
+  function openDetails(
+    applicationId: string,
+    trigger: HTMLButtonElement | null,
+  ) {
+    const application = resolveApplication(snapshot, applicationId);
+    if (!application) {
+      setNavigationError(
+        "This application link is unavailable. Choose another application or return to the tracker.",
+      );
+      return false;
+    }
+
+    if (screen !== "tracker") {
+      writeScreen("tracker");
+      changeScreen("tracker", false);
+    }
+    setNavigationError(undefined);
+    setDetail((prior) => ({
+      id: application.id,
+      trigger,
+      sequence: (prior?.sequence ?? 0) + 1,
+    }));
+    return true;
+  }
+
+  function openNotice(id: string) {
+    const notice = snapshot.notifications.find((item) => item.id === id);
+    if (!notice) {
+      setNavigationError(
+        "This notification is unavailable. Try another update or return to the tracker.",
+      );
+      return;
+    }
+    if (openDetails(notice.applicationId, null))
+      dispatch({ type: "readNotice", notificationId: id });
+  }
+
+  function reset() {
+    setNavigationError(undefined);
+    dispatch({ type: "reset" });
+  }
 
   return (
     <>
-      <a className={styles.skip} href="#tracker">
-        Skip to tracker
+      <a
+        className={styles.skip}
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main-content")?.focus();
+        }}
+      >
+        {screen === "tracker" ? "Skip to tracker" : "Skip to notifications"}
       </a>
-      <AppHeader />
-      <main id="tracker" tabIndex={-1} className={styles.main}>
+      <AppHeader
+        screen={screen}
+        unread={selectUnread(snapshot).length}
+        onNavigate={navigate}
+      />
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={styles.main}
+        data-screen={screen}
+      >
         {storageStatus === "unavailable" && (
           <p role="status" className={styles.storageNotice}>
             Storage is unavailable. Changes are kept in this tab until reload.
@@ -87,19 +285,41 @@ export function App() {
             The saved demo could not be loaded. The starting data is shown.
           </p>
         )}
-        <Tracker
-          snapshot={snapshot}
-          onReset={() => dispatch({ type: "reset" })}
-          onOpenDetails={(id, trigger) =>
-            setDetail((prior) => ({
-              id,
-              trigger,
-              sequence: (prior?.sequence ?? 0) + 1,
-            }))
-          }
-        />
+        <div hidden={screen !== "tracker"}>
+          {screen === "tracker" && navigationError && (
+            <p role="alert" className={styles.storageNotice}>
+              {navigationError}
+            </p>
+          )}
+          <Tracker
+            snapshot={snapshot}
+            onReset={reset}
+            onOpenDetails={openDetails}
+          />
+        </div>
+        <div hidden={screen !== "notifications"}>
+          <NotificationCenter
+            snapshot={snapshot}
+            active={screen === "notifications"}
+            onOpenNotice={openNotice}
+            onMarkAll={() => dispatch({ type: "readAllNotices" })}
+            onOpenReminder={(id) => openDetails(id, null)}
+            error={screen === "notifications" ? navigationError : undefined}
+          />
+        </div>
+        <DemoControls onReset={reset} />
       </main>
-      {detail && <ApplicationDrawer request={detail} />}
+      {screen === "tracker" && detail && (
+        <ApplicationDrawer
+          request={detail}
+          onDismiss={() => {
+            if (readRoute(window.location.hash).applicationId !== undefined) {
+              window.history.replaceState(null, "", "#tracker");
+              lastHash.current = "#tracker";
+            }
+          }}
+        />
+      )}
     </>
   );
 }

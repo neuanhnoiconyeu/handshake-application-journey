@@ -53,6 +53,7 @@ const paths = {
   ),
   filter: <path d="M4 7h16M7 12h10m-7 5h4" />,
   chevron: <path d="m7 10 5 5 5-5" />,
+  arrowRight: <path d="M4 12h15m-6-6 6 6-6 6" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,
   check: <path d="m5 12 4 4L19 6" />,
   pin: (

@@ -391,6 +391,9 @@
   font-size: var(--text-small);
   font-weight: 670;
   line-height: 1.35;
+  transition:
+    background-color var(--motion-standard) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
 }
 
 .statusChip::before {

@@ -16,6 +16,7 @@ import {
   sourceLabels,
 } from "./DrawerContent";
 import styles from "./ApplicationDrawer.module.css";
+import { FollowUpReminder } from "./FollowUpReminder";
 
 function ReportForm({ application }: { application: Application }) {
   const { dispatch, error, snapshot } = useJourney();
@@ -152,8 +153,10 @@ function ReportForm({ application }: { application: Application }) {
 
 export function ApplicationDrawer({
   request,
+  onDismiss,
 }: {
-  request: { id: string; trigger: HTMLButtonElement; sequence: number };
+  request: { id: string; trigger: HTMLButtonElement | null; sequence: number };
+  onDismiss: () => void;
 }) {
   const { snapshot, dispatch } = useJourney();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -209,10 +212,11 @@ export function ApplicationDrawer({
       }}
       onClose={() => {
         if (dialog.current?.open) return;
-        const target = request.trigger.isConnected
+        const target = request.trigger?.isConnected
           ? request.trigger
           : document.getElementById("applications-heading");
         target?.focus({ preventScroll: true });
+        onDismiss();
       }}
     >
       <div className={styles.panel} key={request.sequence}>
@@ -307,6 +311,7 @@ export function ApplicationDrawer({
               <h3 id="detail-history">Application history</h3>
               <ActivityFeed events={application.events} />
             </section>
+            <FollowUpReminder application={application} />
             <section className={styles.section} aria-labelledby="detail-report">
               <h3 id="detail-report" tabIndex={-1} className="visuallyHidden">
                 Record a stage update

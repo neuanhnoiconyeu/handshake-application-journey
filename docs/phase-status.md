@@ -98,4 +98,34 @@ The owner requested a visual revision of the P3 drawer. The new view uses a stic
 
 **Verification PASS.** Lint, formatting, typecheck and the production build passed. All 33 Vitest and 16 Chromium tests passed, including the reporting disclosure, draft retention, focus trap and rapid drawer reversal. The collapsed comparison views fit their tested viewports without horizontal overflow. The expanded form remained scrollable at 320 px portrait and 844 × 390 landscape. Screen-reader and cross-browser checks remain open.
 
-**Stop gate.** P3.2 awaits owner visual approval before P4.
+The owner approved P3.2 at `6ca0e81`, which authorized P4.
+
+## P4 — Notifications and follow-up
+
+Northstar's existing deterministic assessment event now runs from the prototype controls. The reducer commits the recruitment event, assessment task, deadline and notice together. Replaying the scenario leaves all four records intact. The inbox derives All, Applications and Unread views from the snapshot. Opening a notice validates its application ID, navigates to the existing tracker drawer and reads only the selected notice. Mark all changes only read timestamps. Direct links accept `#application/<id>` and show recoverable feedback for missing applications. Reading a notice and completing its task leave recruitment stage and history intact.
+
+The follow-up form supports scheduling, editing, cancellation and completion. A single scheduled record per application becomes due or overdue in All as the demo date advances. It stays separate from the employer notice count. The local demo clock starts January 5, 2027, and only advances through Prototype controls. Dates entered for reminders are UTC calendar dates. State, clock, read timestamps and processed scenarios use the existing versioned localStorage adapter. Reset restores the initial seed and leaves unrelated keys intact.
+
+The [UX direction](ux-direction.md) records the inbox layout and keyboard behavior. The [motion specification](motion-design-spec.md) records badge, notice entry, read-state and drawer choreography. The existing typography, CSS Modules, critically damped tokens and reduced-motion media query were reused. The motion reference and owner-provided PDF remain local and outside the checkpoint.
+
+### Engineering gate
+
+**PASS.** Baseline `6ca0e81` passed all 33 Vitest and 16 Chromium tests. The P4 build passed `npm ci`, lint, formatting, typecheck, 38 Vitest tests, 21 Chromium tests and production build. The prior non-fatal Zod annotation warnings remain. npm reported zero vulnerabilities and the existing esbuild postinstall advisory. Automated coverage includes atomic simulation and replay, read-state isolation, invalid links, reduced motion, reminder validation and reload/reset.
+
+### Experience gate
+
+**PENDING owner visual approval.** Inspected Chromium at 1440, 768, 390 and 320 CSS px. No horizontal overflow occurred in the examined inbox views. The main keyboard flow left focus on the simulation control when the notice arrived, moved focus to the drawer when opened, and returned focus to the tracker heading when opened from a notice. In the sampled mobile unread card, title contrast was 12.20:1 and unread label contrast was 6.03:1 against the card background. The measured mobile item was 173 CSS px tall. The sampled flow made same-origin requests only. The video recorded zero Chromium Long Tasks entries during one run. Frame rate was not measured.
+
+| Evidence | Link |
+|---|---|
+| Inbox with unread badge and the newly received assessment | [Desktop](evidence/p4/desktop-notification.png) · [Tablet](evidence/p4/tablet-notification.png) · [Mobile](evidence/p4/mobile-notification.png) |
+| Filters and caught-up state | [Applications filter](evidence/p4/application-category.png) · [Caught up](evidence/p4/caught-up.png) |
+| Notice destination, deadline and completion | [Assessment drawer](evidence/p4/assessment-drawer.png) · [Completed assessment](evidence/p4/completed-assessment.png) |
+| Local follow-up | [Reminder editor](evidence/p4/reminder-editor.png) · [Due reminder](evidence/p4/reminder-due.png) |
+| Interaction recording | [P4 walkthrough](evidence/p4/p4-walkthrough.webm) |
+
+Verified development preview is [localhost port 5173](http://localhost:5173/). The absence of comprehensive recruitment-stage notification coverage across Handshake remains unverified.
+
+**P5 after approval.** Run screen-reader and cross-browser checks for inbox, focus restoration, drawer and reminders. Audit storage recovery and privacy, test the full keyboard and small-screen journeys, and measure rendering on representative hardware before making any smoothness claims. Keep P5 and release work behind their approval gates.
+
+**Stop gate.** P4 is complete locally and awaits owner visual approval. P5 has not started.

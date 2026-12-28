@@ -26,6 +26,12 @@ The next-action card leads with the task, deadline and completion control, with 
 
 The stage-update form starts collapsed. Collapsing it retains the draft while making the controls inert, and reopening reverses any in-progress reveal. Drawer, backdrop and local feedback reuse the existing motion tokens and critically damped curve. Reduced motion bypasses the transitions.
 
+## P4 Notification Center
+
+The inbox inherits the tracker and drawer type scale, surfaces, focus indicators and spacing. It uses short scan lines for employer, event and role, then shows the related action, deadline, source and read state. The entire notification opens the application, with a visible arrow and a desktop text affordance. Unread state uses a label and a marker. Mark all changes read state in place.
+
+All includes application updates and due local reminders. Applications shows recruitment updates, and Unread keeps the read workflow focused. A notice opens the matching drawer in the existing tracker view, with its filters, sort and scroll preserved. On close, focus goes to the tracker heading when the originating notification is in the other view. The notification heading receives focus on ordinary navigation. The prototype controls stay available from the disclosure bar.
+
 ## Accessibility requirements and future checks
 
 | Area | Acceptance target |

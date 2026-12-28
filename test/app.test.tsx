@@ -51,7 +51,7 @@ it("mounts the foundation, persists reducer commits and resets the storage key",
     expect.stringContaining("northstar-oa"),
   );
 
-  fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+  fireEvent.click(screen.getByRole("button", { name: /^Reset$/ }));
   expect(
     screen.getByRole("status", { name: "Unread updates" }).textContent,
   ).toBe("0");
