@@ -36,7 +36,7 @@ const deadline = new Intl.DateTimeFormat("en-US", {
   timeZoneName: "short",
 });
 
-function StatusChip({ stage }: { stage: Stage }) {
+export function StatusChip({ stage }: { stage: Stage }) {
   return (
     <span className={styles.statusChip} data-tone={statusTones[stage]}>
       {stageLabels[stage]}
@@ -79,14 +79,18 @@ function NextAction({
   );
 }
 
+type OpenDetails = (id: string, trigger: HTMLButtonElement) => void;
+
 function TrackerTable({
   rows,
   sort,
   demoClock,
+  onOpenDetails,
 }: {
   rows: TrackerRow[];
   sort: "newest" | "oldest";
   demoClock: string;
+  onOpenDetails: OpenDetails | undefined;
 }) {
   return (
     <table
@@ -132,9 +136,23 @@ function TrackerTable({
                     {employer?.initials ?? "—"}
                   </span>
                   <span>
-                    <span className={styles.companyName}>
-                      {employer?.displayName ?? "Unknown employer"}
-                    </span>
+                    {onOpenDetails ? (
+                      <button
+                        type="button"
+                        className={styles.detailLink}
+                        aria-haspopup="dialog"
+                        aria-label={`View application for ${application.role} at ${employer?.displayName ?? "Unknown employer"}`}
+                        onClick={(event) =>
+                          onOpenDetails(application.id, event.currentTarget)
+                        }
+                      >
+                        {employer?.displayName ?? "Unknown employer"}
+                      </button>
+                    ) : (
+                      <span className={styles.companyName}>
+                        {employer?.displayName ?? "Unknown employer"}
+                      </span>
+                    )}
                     <span className={styles.compactLocation}>
                       {application.location}
                     </span>
@@ -175,9 +193,11 @@ function TrackerTable({
 export function Tracker({
   snapshot,
   onReset,
+  onOpenDetails,
 }: {
   snapshot: Snapshot;
   onReset: () => void;
+  onOpenDetails?: OpenDetails;
 }) {
   const [filters, setFilters] = useState(defaultFilters);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -317,6 +337,7 @@ export function Tracker({
 
         {rows.length > 0 ? (
           <TrackerTable
+            onOpenDetails={onOpenDetails}
             rows={rows}
             sort={filters.sort}
             demoClock={snapshot.demoClock}

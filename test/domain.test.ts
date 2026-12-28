@@ -193,6 +193,28 @@ describe("demo reducer", () => {
     ]);
   });
 
+  it("rejects duplicate reports while accepting a later assessment event", () => {
+    const command = {
+      type: "reportStage",
+      applicationId: "A5",
+      stage: "ASSESSMENT",
+      occurredAt: "2027-01-04T15:00:00Z",
+    } as const;
+    const first = journeyReducer(initialState(), command);
+    const duplicate = journeyReducer(first, {
+      ...command,
+      occurredAt: "2027-01-04T15:00:00.000Z",
+    });
+    expect(duplicate.snapshot).toBe(first.snapshot);
+    expect(duplicate.error).toMatch(/already recorded/);
+    const second = journeyReducer(first, {
+      ...command,
+      occurredAt: DEMO_CLOCK,
+    });
+    expect(second.error).toBeUndefined();
+    expect(application(second, "A5").events).toHaveLength(3);
+  });
+
   it("marks a specific notice read and handles an unknown notice", () => {
     const updated = journeyReducer(initialState(), {
       type: "simulateAssessment",

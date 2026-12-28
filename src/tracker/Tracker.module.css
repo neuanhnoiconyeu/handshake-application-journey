@@ -358,6 +358,22 @@
   font-weight: 690;
 }
 
+.detailLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-align: start;
+  font-weight: 690;
+  overflow-wrap: anywhere;
+}
+
+.detailLink:hover {
+  text-decoration-thickness: 2px;
+}
+
 .compactLocation,
 .cardLabel {
   display: none;

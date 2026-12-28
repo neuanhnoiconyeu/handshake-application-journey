@@ -67,4 +67,16 @@ CSS Modules use 120 ms for press, row hover and result-count feedback, 180 ms fo
 
 Verified at [localhost port 5173](http://localhost:5173/) in Chromium at 1440, 768 and 390 CSS px. Lint, formatting, typecheck and production build passed. All 32 Vitest tests and 10 Playwright tests passed, including three new interaction and reduced-motion checks.
 
-**Stop gate.** P3 requires owner approval of P2.1.
+## P3 — Application detail and lifecycle
+
+The owner approved P2 and P2.1 at `97f4860`. The tracker now opens a native modal using the application ID and the invoking control. The drawer reads the current stage, provenance, history and tasks from the same snapshot as the tracker. It records only actual stage events, including repeated interview rounds and distinct closed outcomes. Action completion and structured self-reports use the existing reducer and versioned storage. Exact duplicate reports are rejected alongside invalid, stale and terminal updates.
+
+Native modal behavior makes the underlying tracker inert. The drawer focuses its heading, supports keyboard-only use, restores focus on close and uses a stable tracker heading as the fallback when a filter removes the original trigger. The existing 250 ms and 180 ms tokens drive the slide and backdrop, with motion disabled on request. The UTC report input avoids ambiguity against the fixed demo clock. Displayed dates use the browser’s local time zone.
+
+Inspected Chromium at 1440, 768 and 390 CSS px. Evidence includes the tracker and [assessment drawer](evidence/p3-assessment.png), [interview rounds](evidence/p3-interview.png), [tablet offer](evidence/p3-offer.png), [closed outcome](evidence/p3-closed.png) and [mobile drawer](evidence/p3-mobile.png). Local preview is [localhost port 5173](http://localhost:5173/).
+
+**Verification PASS.** Lint, formatting, typecheck and production build passed. All 33 Vitest tests and 14 Chromium tests passed. The build retains the existing non-fatal Zod annotation warnings. Screen-reader and cross-browser verification remain open.
+
+**P4 integration after approval.** Reuse the application-ID entry point from the Notifications list, retain the invoking element for focus restoration, and mark only the selected notice read after resolving its application. Exercise missing IDs, unread counts and the deterministic mock employer update through the existing reducer.
+
+**Stop gate.** P4 requires owner approval.

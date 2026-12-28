@@ -125,6 +125,21 @@ export function journeyReducer(
       const problem = transitionProblem(application.events, event);
       if (problem) return rejected(state, problem);
 
+      if (
+        application.events.some(
+          (prior) =>
+            prior.source === event.source &&
+            prior.to === event.to &&
+            prior.round === event.round &&
+            Date.parse(prior.occurredAt) === Date.parse(event.occurredAt),
+        )
+      ) {
+        return rejected(
+          state,
+          "This self-reported update is already recorded.",
+        );
+      }
+
       return updated(
         state,
         replaceApplication(snapshot, appendStage(application, event)),

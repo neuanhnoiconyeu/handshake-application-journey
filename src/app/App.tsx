@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { ApplicationDrawer } from "../detail/ApplicationDrawer";
 import { Tracker } from "../tracker/Tracker";
 import { Icon } from "../ui/Icon";
 import { useJourney } from "./store";
@@ -62,6 +64,11 @@ function AppHeader() {
 
 export function App() {
   const { snapshot, storageStatus, dispatch } = useJourney();
+  const [detail, setDetail] = useState<{
+    id: string;
+    trigger: HTMLButtonElement;
+    sequence: number;
+  }>();
 
   return (
     <>
@@ -83,8 +90,16 @@ export function App() {
         <Tracker
           snapshot={snapshot}
           onReset={() => dispatch({ type: "reset" })}
+          onOpenDetails={(id, trigger) =>
+            setDetail((prior) => ({
+              id,
+              trigger,
+              sequence: (prior?.sequence ?? 0) + 1,
+            }))
+          }
         />
       </main>
+      {detail && <ApplicationDrawer request={detail} />}
     </>
   );
 }
