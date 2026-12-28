@@ -140,7 +140,7 @@
     background-color var(--motion-standard) var(--motion-ease),
     border-color var(--motion-standard) var(--motion-ease),
     color var(--motion-standard) var(--motion-ease),
-    transform var(--motion-fast) var(--motion-ease);
+    transform var(--motion-fast) var(--motion-settle);
 }
 
 .search {
@@ -216,7 +216,7 @@
 }
 .select > svg:last-child {
   grid-column: 3;
-  transition: transform var(--motion-standard) var(--motion-ease);
+  transition: transform var(--motion-standard) var(--motion-settle);
 }
 
 .sort {

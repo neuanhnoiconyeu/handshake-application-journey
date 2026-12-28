@@ -21,7 +21,7 @@
   scroll-padding-block: var(--space-16);
   transform: translateX(100%);
   transition:
-    transform var(--motion-emphasized) var(--motion-ease),
+    transform var(--motion-emphasized) var(--motion-settle),
     display var(--motion-emphasized) allow-discrete,
     overlay var(--motion-emphasized) allow-discrete;
 }
@@ -31,15 +31,16 @@
 }
 
 .drawer::backdrop {
-  background: rgb(24 51 59 / 0);
+  background: rgb(24 51 59 / 0.32);
+  opacity: 0;
   transition:
-    background-color var(--motion-standard) var(--motion-ease),
+    opacity var(--motion-standard) var(--motion-settle),
     display var(--motion-standard) allow-discrete,
     overlay var(--motion-standard) allow-discrete;
 }
 
 .drawer[open]::backdrop {
-  background: rgb(24 51 59 / 0.32);
+  opacity: 1;
 }
 
 @starting-style {
@@ -47,7 +48,7 @@
     transform: translateX(100%);
   }
   .drawer[open]::backdrop {
-    background: rgb(24 51 59 / 0);
+    opacity: 0;
   }
 }
 

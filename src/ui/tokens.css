@@ -16,6 +16,7 @@
   --motion-standard: 180ms;
   --motion-emphasized: 250ms;
   --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-settle: var(--motion-ease);
   --text-primary: var(--ink);
   --text-secondary: #496167;
   --text-disabled: #657570;
@@ -73,6 +74,25 @@
   --page-gutter: var(--space-16);
   --page-top: var(--space-24);
   color-scheme: light;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    /* Normalized samples of 1 - (1 + 7t)e^(-7t), a critically damped step response. */
+    --motion-settle: linear(
+      0,
+      0.157,
+      0.411,
+      0.625,
+      0.775,
+      0.87,
+      0.929,
+      0.963,
+      0.983,
+      0.994,
+      1
+    );
+  }
 }
 
 /* Viewport contract: mobile <48rem, tablet 48–63.99rem, desktop >=64rem. */

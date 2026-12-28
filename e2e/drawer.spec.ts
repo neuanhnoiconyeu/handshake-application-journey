@@ -1,5 +1,54 @@
 import { expect, test } from "@playwright/test";
 
+test("the drawer settles monotonically and can reopen during a dismissal", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const trigger = page.getByRole("button", {
+    name: /View application.*Juniper Forge/,
+  });
+  await trigger.click();
+  const drawer = page.getByRole("dialog");
+  const positions = await drawer.evaluate((element) => {
+    const motion = element
+      .getAnimations()
+      .find(
+        (animation) =>
+          animation instanceof CSSTransition &&
+          animation.transitionProperty === "transform",
+      );
+    if (!motion) throw new Error("Drawer entry transition did not start.");
+    motion.pause();
+    return [0, 50, 125, 200, 249].map((milliseconds) => {
+      motion.currentTime = milliseconds;
+      const transform = getComputedStyle(element).transform;
+      return transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m41;
+    });
+  });
+  expect(positions[0]).toBeGreaterThan(0);
+  expect(
+    positions.every(
+      (position, index) =>
+        position >= 0 &&
+        (index === 0 || position < (positions[index - 1] ?? 0)),
+    ),
+  ).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(
+    drawer.getByRole("heading", { name: "Platform Intern" }),
+  ).toBeFocused();
+  await expect(drawer).toHaveCSS("transform", "none");
+  await expect
+    .poll(() =>
+      drawer.evaluate(
+        (element) => getComputedStyle(element, "::backdrop").opacity,
+      ),
+    )
+    .toBe("1");
+});
+
 test("drawer preserves the scrolled tracker and its saved application", async ({
   page,
 }) => {

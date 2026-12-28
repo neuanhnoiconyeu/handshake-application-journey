@@ -79,4 +79,8 @@ Inspected Chromium at 1440, 768 and 390 CSS px. Evidence includes the tracker an
 
 **P4 integration after approval.** Reuse the application-ID entry point from the Notifications list, retain the invoking element for focus restoration, and mark only the selected notice read after resolving its application. Exercise missing IDs, unread counts and the deterministic mock employer update through the existing reducer.
 
+### P3 motion follow-up
+
+The motion reference informed a normalized, sampled critically damped response for drawer travel, backdrop opacity and control transforms. The browser interpolates those values over the approved durations and reverses interrupted transitions from their current values. The dialog opens and closes through native semantics independently of animation completion. Reduced-motion behavior remains immediate. Browsers without CSS `linear()` easing use the existing cubic Bézier curve.
+
 **Stop gate.** P4 requires owner approval.
