@@ -39,7 +39,7 @@ Verified locally on Windows with Node 26.15.1 and npm 11.21.3. CI targets Node 2
 
 The PRD’s domain branch-coverage target belongs to the later quality gate. This phase did not measure coverage. Reminder types and storage are defined for later use. The assessment journey has domain tests, while its visual end-to-end test depends on future feature screens.
 
-## P2 — Implementation complete, visual approval pending
+## P2 — Implementation complete, layout approved
 
 The tracker uses the P1 store, immutable snapshot data, and the existing event and action-needed selectors. The view derives totals and keeps filters, search and sort in React view state. The shell provides active Tracker navigation, disabled Jobs and Notifications entries and a disclosure that remains visible while scrolling. The tablet puts location beneath the company name. Below 768 CSS px, the same records reflow as cards.
 
@@ -53,10 +53,18 @@ The `ui-ux-pro-max` searches informed the flat layout and table reflow. `design-
 | Accessibility and privacy | PASS | Browser checks covered keyboard focus and recovery, label and status visibility, same-origin requests, and contrast for status and deadline text, control border and focus indicator. Screen-reader testing remains a later quality check. |
 | Lint, format, types, unit, browser and build | PASS | 32 Vitest tests in four files and seven Chromium tests. Vite emitted the production build. Existing Zod annotation warnings did not prevent the build. |
 | P2 scope boundary | PASS | The tracker presents application data. Row activation, detail and timeline implementation are scheduled for P3. Notifications remain disabled until P4. |
-| Owner visually approves tracker | PENDING | Review the local preview or screenshots before starting P3. |
+| Owner reviews tracker layout | PASS | The owner approved the layout and visual direction and requested interaction polish in P2.1. |
 
 Verified development preview is [localhost on port 5173](http://localhost:5173/). See the full-page captures for [1440 px](evidence/tracker-1440.png), [768 px](evidence/tracker-768.png) and [390 px](evidence/tracker-390.png). Deadline examples in the captures use US Eastern time. The running app uses the browser’s local time zone.
 
 **P3 plan after approval.** Use the existing application ID to open details from a named row action. Preserve tracker filters, scroll and focus. Reuse the event and action state to show provenance, milestone and round history, and transaction feedback. Test keyboard dismissal and focus restoration, valid and rejected stage changes, and action completion with stage preserved. Stop before P4 notifications.
 
-**Stop gate.** P3 requires owner visual approval.
+## P2.1 — Motion and interaction polish
+
+The owner approved the P2 layout and visual direction at `f4d9ead` and requested a motion pass. The tracker keeps its existing layout, fixtures and domain behavior. Chromium baseline inspection showed immediate color changes, no distinct held feedback on the action filter, and no feedback on row hover or result changes.
+
+CSS Modules use 120 ms for press, row hover and result-count feedback, 180 ms for control and navigation transitions and picker affordances, and 250 ms for the empty-state icon. Keyboard focus and result updates are immediate. Pointer hover is limited to hover-capable fine pointers. Reduced motion sets the durations to zero and removes scale and chevron rotation. The platform controls the animation of the native picker itself. No animation dependency was added.
+
+Verified at [localhost port 5173](http://localhost:5173/) in Chromium at 1440, 768 and 390 CSS px. Lint, formatting, typecheck and production build passed. All 32 Vitest tests and 10 Playwright tests passed, including three new interaction and reduced-motion checks.
+
+**Stop gate.** P3 requires owner approval of P2.1.

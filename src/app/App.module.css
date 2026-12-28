@@ -65,12 +65,23 @@
 .navActive {
   background: var(--surface-selected);
   color: var(--text-accent);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.19em;
+  transition:
+    background-color var(--motion-standard) var(--motion-ease),
+    text-decoration-color var(--motion-standard) var(--motion-ease);
 }
 
-.navActive:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.19em;
+@media (hover: hover) and (pointer: fine) {
+  .navActive:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.navActive:active {
+  background: var(--surface-pressed);
+  transition-duration: var(--motion-fast);
 }
 
 .navUnavailable {

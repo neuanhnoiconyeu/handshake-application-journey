@@ -224,8 +224,10 @@ export function Tracker({
           <h3 id="applications-heading" tabIndex={-1}>
             Applications
           </h3>
-          <p aria-live="polite">
-            {rows.length} of {total} tracked
+          <p aria-live="polite" aria-atomic="true">
+            <span key={rows.length} className={styles.resultCount}>
+              {rows.length} of {total} tracked
+            </span>
           </p>
         </div>
 

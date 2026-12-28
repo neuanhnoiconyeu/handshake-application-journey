@@ -11,6 +11,11 @@
   --surface-subtle: #f8faf9;
   --surface-hover: #f1f6f3;
   --surface-selected: #e5f1eb;
+  --surface-pressed: #d8e9e1;
+  --motion-fast: 120ms;
+  --motion-standard: 180ms;
+  --motion-emphasized: 250ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
   --text-primary: var(--ink);
   --text-secondary: #496167;
   --text-disabled: #657570;
@@ -91,6 +96,14 @@
 
 html {
   scroll-padding-block-start: 3.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-standard: 0ms;
+    --motion-emphasized: 0ms;
+  }
 }
 
 body {

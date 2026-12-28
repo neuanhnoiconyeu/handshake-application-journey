@@ -103,6 +103,16 @@
   margin: 0;
 }
 
+.resultCount {
+  animation: resultFeedback var(--motion-fast) var(--motion-ease);
+}
+
+@keyframes resultFeedback {
+  from {
+    opacity: 0.85;
+  }
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -126,6 +136,11 @@
   background: var(--surface-panel);
   font-size: var(--text-label);
   font-weight: 570;
+  transition:
+    background-color var(--motion-standard) var(--motion-ease),
+    border-color var(--motion-standard) var(--motion-ease),
+    color var(--motion-standard) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease);
 }
 
 .search {
@@ -201,15 +216,40 @@
 }
 .select > svg:last-child {
   grid-column: 3;
+  transition: transform var(--motion-standard) var(--motion-ease);
 }
 
 .sort {
   margin-inline-start: auto;
 }
 
-.control:hover,
-.select:hover {
-  background: var(--surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .control:not([aria-pressed="true"]):hover,
+  .select:hover,
+  .clear:hover {
+    background: var(--surface-hover);
+  }
+
+  .control[aria-pressed="true"]:hover {
+    background: var(--surface-pressed);
+  }
+
+  .table tbody tr {
+    transition: background-color var(--motion-fast) var(--motion-ease);
+  }
+
+  .table tbody tr:hover {
+    background: var(--surface-subtle);
+  }
+}
+
+.select:has(select:open) {
+  background: var(--surface-selected);
+  border-color: var(--text-accent);
+}
+
+.select:has(select:open) > svg:last-child {
+  transform: rotate(180deg);
 }
 
 .control[aria-pressed="true"] {
@@ -225,8 +265,21 @@
   text-underline-offset: 0.2em;
 }
 
-.clear:hover {
-  background: var(--surface-hover);
+.control:active,
+.control[aria-pressed="true"]:active,
+.clear:active {
+  background: var(--surface-pressed);
+  transform: scale(0.985);
+  transition-duration: var(--motion-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control:active,
+  .control[aria-pressed="true"]:active,
+  .clear:active,
+  .select:has(select:open) > svg:last-child {
+    transform: none;
+  }
 }
 
 .table {
@@ -394,6 +447,7 @@
 }
 
 .emptyIcon {
+  animation: resultFeedback var(--motion-emphasized) var(--motion-ease);
   inline-size: 3rem;
   block-size: 3rem;
 }
