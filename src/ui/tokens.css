@@ -1,0 +1,133 @@
+/* Primitives and semantic roles shared by the shell and tracker. */
+:root {
+  --paper: #ffffff;
+  --mist: #f5f7f6;
+  --ink: #18333b;
+  --evergreen: #245b52;
+  --teal: #147d78;
+
+  --surface-page: var(--mist);
+  --surface-panel: var(--paper);
+  --surface-subtle: #f8faf9;
+  --surface-hover: #f1f6f3;
+  --surface-selected: #e5f1eb;
+  --text-primary: var(--ink);
+  --text-secondary: #496167;
+  --text-disabled: #657570;
+  --text-accent: #21574d;
+  --text-on-brand: var(--paper);
+  --border-subtle: #dce5e1;
+  --border-control: #718b82;
+  --focus-ring: #126d67;
+  --brand-surface: var(--evergreen);
+  --brand-rule: var(--teal);
+
+  --status-neutral-bg: #edf1f1;
+  --status-neutral-text: #43575d;
+  --status-blue-bg: #e9f1fa;
+  --status-blue-text: #285479;
+  --status-teal-bg: #e4f3ee;
+  --status-teal-text: #20584c;
+  --status-amber-bg: #fff1d9;
+  --status-amber-text: #774a06;
+  --status-purple-bg: #f1ebfa;
+  --status-purple-text: #634483;
+  --status-green-bg: #e8f2e4;
+  --status-green-text: #355b38;
+  --status-red-bg: #faebeb;
+  --status-red-text: #823e44;
+
+  --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-small: 0.8125rem;
+  --text-label: 0.875rem;
+  --text-body: 1rem;
+  --text-section: 1.25rem;
+  --text-title: clamp(2rem, 4vw, 2.875rem);
+  --text-count: 1.625rem;
+  --line-body: 1.5;
+  --line-heading: 1.12;
+
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-40: 2.5rem;
+  --space-48: 3rem;
+
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+  --radius-pill: 999px;
+  --border: 1px solid var(--border-subtle);
+  --control-border: 1px solid var(--border-control);
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --control-height: 2.75rem;
+  --content-width: 75rem;
+  --page-gutter: var(--space-16);
+  --page-top: var(--space-24);
+  color-scheme: light;
+}
+
+/* Viewport contract: mobile <48rem, tablet 48–63.99rem, desktop >=64rem. */
+@media (width >= 48rem) {
+  :root {
+    --page-gutter: var(--space-24);
+    --page-top: var(--space-32);
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --page-gutter: var(--space-32);
+    --page-top: var(--space-40);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-block-start: 3.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font: var(--text-body)/var(--line-body) var(--font-ui);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button:not(:disabled),
+select {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

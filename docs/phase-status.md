@@ -14,11 +14,11 @@ The owner approved the MVP and UX direction and authorized P1. All 15 pages of t
 | Initial UX direction approved | PASS | [UX direction](ux-direction.md) covers hierarchy, states, responsive layout and accessibility. |
 | Four deliverables reviewed and P0 remained documentation-only | PASS | P0 ended before scaffolding. The owner authorized P1 separately. |
 
-## P1 — Foundation verified
+## P1 — COMPLETE and owner-approved
 
 The foundation follows the PRD’s static architecture. TypeScript domain models and Zod snapshot schemas share the same shape. The event list is the source for current stage and stage update time, with Saved derived from the same stage. A pure reducer commits updates, actions and notices in a single state change. React Context wraps the reducer, and localStorage stores a versioned snapshot. A fixed clock makes the demo repeatable.
 
-The P1 entry point displays the identity and disclosure. Detailed tracker views, filtering, sorting, drawer routing, notification UI and reminder interactions are later-phase work. CI is configured for verification without deployment.
+The P1 entry point displayed the identity and disclosure. CI was configured for verification without deployment. Owner-approved checkpoint `68455d0` authorized P2.
 
 ### Acceptance and verification
 
@@ -39,8 +39,24 @@ Verified locally on Windows with Node 26.15.1 and npm 11.21.3. CI targets Node 2
 
 The PRD’s domain branch-coverage target belongs to the later quality gate. This phase did not measure coverage. Reminder types and storage are defined for later use. The assessment journey has domain tests, while its visual end-to-end test depends on future feature screens.
 
-## P2 recommendation
+## P2 — Implementation complete, visual approval pending
 
-After owner review, implement the original Tracker shell using the eight fixtures and event-derived data. Add responsive rows and cards, derived summaries, search, date sorting, stage filters, and Action needed filtering. Verify the tracker at 390, 768 and 1440 CSS px, along with keyboard operation and visibility of the disclosure. Keep detail behavior and notification interaction in their PRD phases.
+The tracker uses the P1 store, immutable snapshot data, and the existing event and action-needed selectors. The view derives totals and keeps filters, search and sort in React view state. The shell provides active Tracker navigation, disabled Jobs and Notifications entries and a disclosure that remains visible while scrolling. The tablet puts location beneath the company name. Below 768 CSS px, the same records reflow as cards.
 
-**Stop gate.** P2 requires owner approval.
+The `ui-ux-pro-max` searches informed the flat layout and table reflow. `design-system` guided semantic color, spacing, typography, borders, corners, status, and focus tokens. `ui-styling` guided mobile controls, native inputs and width-specific layout in CSS Modules. The stage dropdown keeps the approved filter groups available at every width and uses less space than a tab strip.
+
+| P2 check | Status | Actual evidence |
+|---|---|---|
+| P1 architecture and tests preserved | PASS | Domain, store, fixtures, storage and existing tests are unchanged. |
+| Tracker data, counts and list controls | PASS | Eight fictional records, 7 applied, 5 active, 3 action needed. Search, stage and action filters, sorting, clearing and empty recovery tested. |
+| Responsive visual verification | PASS | Inspected Chromium screenshots at 1440, 768 and 390 CSS px. All eight records render with no horizontal overflow. Browser checks also cover 320 px and a manual text-spacing override check at that width. |
+| Accessibility and privacy | PASS | Browser checks covered keyboard focus and recovery, label and status visibility, same-origin requests, and contrast for status and deadline text, control border and focus indicator. Screen-reader testing remains a later quality check. |
+| Lint, format, types, unit, browser and build | PASS | 32 Vitest tests in four files and seven Chromium tests. Vite emitted the production build. Existing Zod annotation warnings did not prevent the build. |
+| P2 scope boundary | PASS | The tracker presents application data. Row activation, detail and timeline implementation are scheduled for P3. Notifications remain disabled until P4. |
+| Owner visually approves tracker | PENDING | Review the local preview or screenshots before starting P3. |
+
+Verified development preview is [localhost on port 5173](http://localhost:5173/). See the full-page captures for [1440 px](evidence/tracker-1440.png), [768 px](evidence/tracker-768.png) and [390 px](evidence/tracker-390.png). Deadline examples in the captures use US Eastern time. The running app uses the browser’s local time zone.
+
+**P3 plan after approval.** Use the existing application ID to open details from a named row action. Preserve tracker filters, scroll and focus. Reuse the event and action state to show provenance, milestone and round history, and transaction feedback. Test keyboard dismissal and focus restoration, valid and rejected stage changes, and action completion with stage preserved. Stop before P4 notifications.
+
+**Stop gate.** P3 requires owner visual approval.
