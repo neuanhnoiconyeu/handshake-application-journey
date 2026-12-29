@@ -127,3 +127,12 @@ The workflow deploys only verified pushes to the existing repository’s `main` 
 
 - In NVDA, Narrator, or VoiceOver, follow the demo by keyboard and listen for dropdown selections, the unread announcement, drawer focus and restoration, and task and reminder feedback. Narrator was present on the Windows verification machine, but speech could not be observed in this session.
 - On a physical phone and in native Safari, open the live site in a fresh session, exercise touch dropdowns, drawer scrolling, and reload persistence, and repeat the flow with the system’s reduced-motion preference enabled. P6 used viewport and touch emulation and Playwright WebKit.
+
+## P6.3 presentation synchronization
+
+Local only; not pushed or deployed. The live site serves `915c136`. App source and tests match checkpoint `0994df1`, and the capture build's asset hashes match the approved build.
+
+- **Assets.** Banner, 1440 × 900 [submission cover](evidence/submission-cover.png), [screenshots and 17-second walkthrough](evidence/p6-3/), and README motion GIF. Cover and screenshots come from the running app with fictional data. Earlier evidence is unchanged.
+- **Checks.** Lint, format check, typecheck, 47 Vitest tests (91.6% domain branch coverage), build, and 36 Playwright executions passed.
+- **README.** Rendered locally with marked, Mermaid 11.12.2 and GitHub's markdown CSS at 1440, 768, 390 and 320 px: both diagrams rendered, with no horizontal overflow, broken image or missing alt text. Relative links resolve and 18 external links returned HTTP 200. This approximates GitHub's renderer.
+- **Privacy.** The added text and new media contain fictional data only. Commit identity is the GitHub no-reply address.

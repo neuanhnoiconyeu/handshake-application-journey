@@ -166,3 +166,13 @@ See the [release readiness report](release-readiness.md) for the exact matrix, d
 The owner approved the P5 candidate and authorized publication. Product code remains at the approved baseline. Local install, lint, formatting, typecheck, 47 Vitest tests, 36 Playwright tests, and production build passed. GitHub Actions verified and deployed the release. The assessment workflow, application deep link, reminder persistence, and reset passed anonymously in Chromium, Firefox, and Playwright WebKit. [First verified release](https://github.com/neuanhnoiconyeu/handshake-application-journey/commit/bb95d03299ed8ce03b9847e56402ee1263c4febf) · [Hosted verification and deployment](https://github.com/neuanhnoiconyeu/handshake-application-journey/actions/runs/52425218434)
 
 The [public demo](https://neuanhnoiconyeu.github.io/handshake-application-journey/) exposes its [deployed source SHA](https://neuanhnoiconyeu.github.io/handshake-application-journey/release-commit.txt). See the [release report](release-readiness.md#p6-production-release) and [submission package](submission.md). Real screen-reader, native Safari, and physical-device checks remain documented. The owner handles the challenge submission.
+
+## P6.2 — Visual refinement, owner-approved
+
+Checkpoint `0994df1` moved the app to Inter, neutral surfaces, green-black controls and lime accents. The owner approved it and requested P6.3. It is local and not deployed.
+
+## P6.3 — Presentation synchronization, awaiting owner approval
+
+The banner, submission cover, README screenshots, motion GIF and walkthrough were recaptured from a production build of `0994df1` whose asset hashes match the approved build. New captures are in [evidence/p6-3](evidence/p6-3/); earlier evidence is unchanged. App source and tests are unchanged.
+
+The public site still serves `915c136` with the previous identity. Pushing `main` triggers deployment, so it waits for owner approval.

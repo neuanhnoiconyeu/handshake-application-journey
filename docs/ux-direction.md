@@ -12,6 +12,8 @@
 
 ## Visual direction
 
+**Superseded in P6.2.** The current identity is Inter Variable, white and neutral gray surfaces, ink #102729, green-black #142b25 primary controls and restrained lime #d0fa48 accents, defined in [tokens.css](../src/ui/tokens.css). Inter is bundled under the SIL OFL 1.1 ([license](../public/licenses/inter-ofl.txt)). The paragraph below records the P0 proposal.
+
 Use the PRD’s proposed light, flat workspace with soft neutral #F5F7F6, dark ink #18333B, teal #147D78 and white panels. Measure actual color pairings before use. Apply semantic roles for text, surfaces, borders, focus, action, attention and completion, and use component aliases where a component needs its own role. Pair status color with readable labels. Use a system sans-serif, a 16 px body baseline, 1.5 body line height, 8/12/16/24/32 px spacing and 8–12 px corner radii. Use original typography, layout and icon treatment without Handshake branding.
 
 The `ui-ux-pro-max` productivity dashboard search returned flat design guidance relevant to the tracker. The initial search returned landing-page and OLED suggestions with a poor fit for the task. The focused modal search supported visible focus. The design-system and ui-styling skills informed semantic token roles, adaptable layout and component states.

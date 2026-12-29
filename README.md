@@ -1,16 +1,18 @@
 # Application Journey
 
-![Application Journey wordmark and a three-step progress motif in teal and dark ink](docs/assets/application-journey-banner.png)
+![Application Journey wordmark and a three-step progress motif in green-black with a lime accent](docs/assets/application-journey-banner.png)
 
 An unofficial student-side Handshake prototype that brings recorded recruitment progress, actionable updates, and deadlines into one view. **Prototype with made-up data.**
 
-**[Open the live demo](https://neuanhnoiconyeu.github.io/handshake-application-journey/)** · [Watch the 18-second walkthrough](docs/evidence/p5/release-walkthrough.webm)
+**[Open the live demo](https://neuanhnoiconyeu.github.io/handshake-application-journey/)** · [Watch the 17-second walkthrough](docs/evidence/p6-3/release-walkthrough.webm)
 
 [![Hosted Verify and deploy workflow status](https://github.com/neuanhnoiconyeu/handshake-application-journey/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/neuanhnoiconyeu/handshake-application-journey/actions/workflows/ci.yml?query=branch%3Amain)
 
 **83 passing automated checks** (47 Vitest tests and 36 Playwright test executions) · **91.6%** domain branch coverage
 
 ## Product preview
+
+Screenshots and recordings on this page show the final visual identity on `main`. Images under `docs/evidence/p3*`, `p4*`, `p5` and `tracker-*` are historical development records.
 
 [![Job Tracker and the Northstar Labs assessment drawer, showing the deadline, recorded recruitment milestones, and made-up-data disclosure](docs/evidence/submission-cover.png)](docs/evidence/submission-cover.png)
 
@@ -20,17 +22,25 @@ The assessment drawer connects the latest update to its source, timeline, deadli
 <summary>More product screens</summary>
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="docs/evidence/p5/notification-center.png"><img width="400" src="docs/evidence/p5/notification-center.png" alt="Notification Center with an unread Northstar Labs assessment invitation"></a><br><strong>Assessment notification</strong><br>An unread invitation opens the matching application.</td>
-    <td width="50%" valign="top"><a href="docs/evidence/p5/interview-drawer.png"><img width="400" src="docs/evidence/p5/interview-drawer.png" alt="Recruitment timeline and activity feed for two recorded interview rounds"></a><br><strong>Recruitment timeline</strong><br>Recorded interview rounds appear separately.</td>
+    <td width="50%" valign="top"><a href="docs/evidence/p6-3/tracker.png"><img width="400" src="docs/evidence/p6-3/tracker.png" alt="Job Tracker table with application counts, search, stage filter, and next actions"></a><br><strong>Job Tracker</strong><br>Counts, filters, and next actions in one view.</td>
+    <td width="50%" valign="top"><a href="docs/evidence/p6-3/custom-dropdown.png"><img width="400" src="docs/evidence/p6-3/custom-dropdown.png" alt="Open recruitment stage dropdown listing all stage filters"></a><br><strong>Stage dropdown</strong><br>A keyboard-operable stage filter.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="docs/evidence/p5/follow-up-reminder.png"><img width="400" src="docs/evidence/p5/follow-up-reminder.png" alt="Application drawer with a scheduled follow-up reminder and a UTC date field"></a><br><strong>Follow-up reminder</strong><br>A saved UTC date stays with the application.</td>
-    <td width="50%" valign="top"><a href="docs/evidence/p5/mobile-tracker.png"><img width="400" src="docs/evidence/p5/mobile-tracker.png" alt="Job Tracker on a narrow viewport with search, filters, and stacked application cards"></a><br><strong>Mobile tracker</strong><br>Filters and application cards reflow on a 390 px screen.</td>
+    <td width="50%" valign="top"><a href="docs/evidence/p6-3/notification-center.png"><img width="400" src="docs/evidence/p6-3/notification-center.png" alt="Notification Center with an unread Northstar Labs assessment invitation"></a><br><strong>Assessment notification</strong><br>An unread invitation opens the matching application.</td>
+    <td width="50%" valign="top"><a href="docs/evidence/p6-3/recruitment-timeline.png"><img width="400" src="docs/evidence/p6-3/recruitment-timeline.png" alt="Recruitment timeline and activity feed for two recorded interview rounds"></a><br><strong>Recruitment timeline</strong><br>Recorded interview rounds appear separately.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/evidence/p6-3/follow-up-reminder.png"><img width="400" src="docs/evidence/p6-3/follow-up-reminder.png" alt="Application drawer with a scheduled follow-up reminder and a UTC date field"></a><br><strong>Follow-up reminder</strong><br>A saved UTC date stays with the application.</td>
+    <td width="50%" valign="top"><a href="docs/evidence/p6-3/mobile-tracker.png"><img width="400" src="docs/evidence/p6-3/mobile-tracker.png" alt="Job Tracker on a narrow viewport with search, filters, and stacked application cards"></a><br><strong>Mobile tracker</strong><br>Filters and application cards reflow on a 390 px screen.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/evidence/p6-3/mobile-drawer.png"><img width="400" src="docs/evidence/p6-3/mobile-drawer.png" alt="Full-width application drawer on a phone with the assessment deadline and vertical progress"></a><br><strong>Mobile drawer</strong><br>Progress stacks vertically on a narrow screen.</td>
+    <td width="50%" valign="top"></td>
   </tr>
 </table>
 </details>
 
-The [motion walkthrough](docs/evidence/p4-1/after-interactions.webm) shows the custom dropdown, filtering and sorting, notification arrival, and the handoff from the inbox into the application drawer.
+The [motion walkthrough](docs/evidence/p6-3/release-walkthrough.webm) shows the custom dropdown, filtering and sorting, notification arrival, and the handoff from the inbox into the application drawer.
 
 <details>
 <summary>Show the 3-second motion preview</summary>
@@ -38,6 +48,10 @@ The [motion walkthrough](docs/evidence/p4-1/after-interactions.webm) shows the c
 ![The tracker moves into Notifications, then the assessment invitation opens the Northstar Labs drawer](docs/assets/notification-to-drawer.gif)
 
 </details>
+
+## Visual identity
+
+Inter Variable type, neutral gray surfaces, green-black primary controls, and restrained lime accents. The identity is original to this prototype and does not use Handshake branding. Inter is bundled with the app under the SIL Open Font License 1.1; the [license text](public/licenses/inter-ofl.txt) ships with every build.
 
 ## Why post-application tracking
 
@@ -156,7 +170,7 @@ npm run test:e2e
 
 ## AI collaboration
 
-OpenAI Codex assisted with product implementation, testing, and documentation. UI/UX Pro Max, Design System, and UI Styling guided interface reviews. The repository presentation also used the Design and Banner Design skills.
+OpenAI Codex assisted with product implementation, testing, and documentation. Claude Code completed the final presentation refresh (P6.3). UI/UX Pro Max, Design System, and UI Styling guided interface reviews. The repository presentation also used the Design and Banner Design skills.
 
 The owner set phase boundaries and reviewed local checkpoints. Engineering gates required executed tests and builds. Visual and motion gates required browser inspection and owner approval. Verification claims relied on recorded results, evidence used fictional data, private references stayed local, and publication required explicit authorization.
 
