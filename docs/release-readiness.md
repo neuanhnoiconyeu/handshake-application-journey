@@ -1,6 +1,6 @@
 # P5 release readiness
 
-Application Journey is an unofficial student-side prototype. The owner approved P4 and P4.1 at `69c23aa`. P5 kept the tracker, inbox, drawer, fixtures, transition policy, localStorage contract and spring presets within the approved scope. The [local production preview](http://localhost:5173/) serves the release candidate for owner review.
+Application Journey is an unofficial student-side prototype. The owner approved P4 and P4.1 at `69c23aa`. P5 kept the tracker, inbox, drawer, fixtures, transition policy, localStorage contract and spring presets within the approved scope. The owner approved the P5 candidate at `caee7c6`. [Live prototype](https://neuanhnoiconyeu.github.io/handshake-application-journey/)
 
 ## Acceptance gates
 
@@ -8,7 +8,7 @@ Application Journey is an unofficial student-side prototype. The owner approved 
 |---|---|---|
 | Engineering | PASS locally | Primary and alternate lifecycle paths, persistence and recovery, all automated checks, static build, three-engine release smoke checks and local privacy audit. |
 | Experience | Owner approved at `caee7c6` | Responsive, keyboard, contrast, reduced-motion and motion-interruption checks passed for the sampled paths. Real screen-reader speech and physical-device behavior remain open. |
-| Release | P6 verification in progress | The owner authorized publication of the reviewed source and deployment to GitHub Pages. Hosted verification and the submission package are pending. |
+| Release | PASS | GitHub Pages is public. Hosted verification and deployment succeeded, and the assessment journey passed anonymously. The submission package is ready for the owner. |
 
 ## Scope and defect fixes
 
@@ -111,9 +111,19 @@ The PRD's five-participant usability targets remain unmeasured. Broad Handshake 
 | Notification Center | [Unread update and category](evidence/p5/notification-center.png) |
 | Controls and recovery | [Custom dropdown](evidence/p5/custom-dropdown.png) · [Follow-up reminder](evidence/p5/follow-up-reminder.png) · [Empty tracker](evidence/p5/empty-tracker.png) |
 
-## P6 after owner approval
+## P6 production release
 
-1. Review this candidate and the cover screenshot, complete the manual AT, Safari and physical-device spot checks, and approve the public narrative.
-2. Verify the exact release commit from a fresh clone. After publication approval, configure the chosen static host to serve `dist/` under its project URL and run hosted CI on that commit. Keep a known-good rollback revision.
-3. Open the hosted URL in a private browser window. Exercise the one-minute demo and the application hash link, reload to verify local state, and confirm assets, mobile layout and anonymous access.
-4. Add the verified repository and live URLs to the submission materials. Use the fictional assessment drawer cover and check the final text against the PRD's 500-character limit.
+The owner approved checkpoint `caee7c6` and authorized publication to [the existing public GitHub repository](https://github.com/neuanhnoiconyeu/handshake-application-journey). The first verified production release was [`bb95d03299ed8ce03b9847e56402ee1263c4febf`](https://github.com/neuanhnoiconyeu/handshake-application-journey/commit/bb95d03299ed8ce03b9847e56402ee1263c4febf). Both GitHub Actions jobs passed for that source, including the Pages artifact upload and deployment. The [deployed source marker](https://neuanhnoiconyeu.github.io/handshake-application-journey/release-commit.txt) reports the exact commit served by the live environment. [Hosted run](https://github.com/neuanhnoiconyeu/handshake-application-journey/actions/runs/52425218434) · [Latest main-branch runs](https://github.com/neuanhnoiconyeu/handshake-application-journey/actions/workflows/ci.yml?query=branch%3Amain)
+
+- **Local verification.** A clean install, lint, format check, typecheck, 47 Vitest tests, 36 Playwright tests, and build passed. A fresh anonymous public clone built successfully. A local static server also passed the assessment journey under `/handshake-application-journey/`, the GitHub Pages project path.
+- **Public verification.** The [Pages site](https://neuanhnoiconyeu.github.io/handshake-application-journey/) returned HTTP 200. Fresh Chromium contexts at 1440 × 900 and 390 × 844, Firefox at 1280 × 800, and Playwright WebKit at 390 × 844 each completed the assessment flow, drawer deep-link reload, reminder persistence, and reset. Each run loaded three same-origin app assets and recorded zero console errors, failed requests, or horizontal overflow.
+- **UI and motion.** Desktop and mobile review preserved the approved layout, shared dropdowns, sorting and filter feedback, notice navigation, drawer, and reminder disclosure. Chromium’s 390 px reduced-motion run checked dropdown transform and drawer duration. P6 changed release configuration and documentation while keeping the app source and tests at the approved baseline.
+- **Privacy.** P6 repeated the checks on the working tree, staged paths, reachable history, static build, and fixture data, and visually reviewed 42 screenshots and samples of four recordings. The source and evidence contain fictional app data. Local owner references remain ignored, and the Pages artifact contains only the static app and the source marker.
+- **Cover and submission.** The unedited 1440 × 900 [cover](evidence/submission-cover.png) shows the tracker, assessment drawer, deadline, and fictional-data disclosure. The [submission package](submission.md) has the verified links and the 366-character description.
+
+The workflow deploys only verified pushes to the existing repository’s `main` branch. Vite's relative base preserves assets under the project path, and hash navigation supports direct links and reloads. [GitHub Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) · [Vite deployment guide](https://vite.dev/guide/static-deploy.html)
+
+### Manual follow-up
+
+- In NVDA, Narrator, or VoiceOver, follow the demo by keyboard and listen for dropdown selections, the unread announcement, drawer focus and restoration, and task and reminder feedback. Narrator was present on the Windows verification machine, but speech could not be observed in this session.
+- On a physical phone and in native Safari, open the live site in a fresh session, exercise touch dropdowns, drawer scrolling, and reload persistence, and repeat the flow with the system’s reduced-motion preference enabled. P6 used viewport and touch emulation and Playwright WebKit.

@@ -161,6 +161,8 @@ P5 reviewed the 15-page local PRD, the approved design and motion documentation,
 
 See the [release readiness report](release-readiness.md) for the exact matrix, defects, performance measurements, privacy audit, recommended P6 checks and evidence. The [local production preview](http://localhost:5173/) is ready for review.
 
-## P6 — Production release verification
+## P6 — Production release verified
 
-The owner approved the P5 candidate and authorized publication of the reviewed source and deployment to GitHub Pages. Product code remains at the approved baseline. The Pages workflow verifies the exact `main` commit before uploading its `dist/` output. The deployment exposes `release-commit.txt` for source traceability. Hosted verification and the submission package are pending.
+The owner approved the P5 candidate and authorized publication. Product code remains at the approved baseline. Local install, lint, formatting, typecheck, 47 Vitest tests, 36 Playwright tests, and production build passed. GitHub Actions verified and deployed the release. The assessment workflow, application deep link, reminder persistence, and reset passed anonymously in Chromium, Firefox, and Playwright WebKit. [First verified release](https://github.com/neuanhnoiconyeu/handshake-application-journey/commit/bb95d03299ed8ce03b9847e56402ee1263c4febf) · [Hosted verification and deployment](https://github.com/neuanhnoiconyeu/handshake-application-journey/actions/runs/52425218434)
+
+The [public demo](https://neuanhnoiconyeu.github.io/handshake-application-journey/) exposes its [deployed source SHA](https://neuanhnoiconyeu.github.io/handshake-application-journey/release-commit.txt). See the [release report](release-readiness.md#p6-production-release) and [submission package](submission.md). Real screen-reader, native Safari, and physical-device checks remain documented. The owner handles the challenge submission.

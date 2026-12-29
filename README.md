@@ -4,7 +4,7 @@ Application Journey is an unofficial, student-side Handshake feature prototype f
 
 ## Live demo
 
-The public GitHub Pages deployment is awaiting verification. The [18-second walkthrough](docs/evidence/p5/release-walkthrough.webm) shows the approved prototype.
+[Open the live prototype](https://neuanhnoiconyeu.github.io/handshake-application-journey/) · [Watch the 18-second walkthrough](docs/evidence/p5/release-walkthrough.webm)
 
 ![Job Tracker with Northstar Labs' assessment, deadline, recorded milestones, and the made-up data disclosure](docs/evidence/submission-cover.png)
 
@@ -75,6 +75,8 @@ The first application drawer passed its functional checks, but the owner found i
 
 ## Testing and limitations
 
-The approved candidate passed 47 Vitest tests and 36 Playwright executions across Chromium, Firefox, and Playwright WebKit, with 91.6% domain branch coverage. Checks covered the keyboard-only demo, reduced motion, storage recovery, 320–1920 CSS pixel layouts, and Chromium zoom. Five local headless production runs measured 16.7–16.8 ms p95 frame gaps and zero Long Tasks in those samples. [Release verification](docs/release-readiness.md)
+The release passed local checks and hosted CI, including 47 Vitest tests and 36 Playwright executions across Chromium, Firefox, and Playwright WebKit. P5 measured 91.6% domain branch coverage. Checks covered the keyboard-only demo, reduced motion, storage recovery, 320–1920 CSS pixel layouts, and Chromium zoom. Five local headless production runs measured 16.7–16.8 ms p95 frame gaps and zero Long Tasks in those samples. The public deployment passed the assessment walkthrough in four fresh browser contexts. [Release verification](docs/release-readiness.md)
 
 All data is fictional. This prototype has no real Handshake integration or employer communication. State stays in the browser, and follow-up reminders require the app to be open. Usability targets with students, real screen-reader behavior, native Safari, and physical touch devices remain unverified. [Scope](docs/mvp-scope.md) · [Phase status](docs/phase-status.md)
+
+[Submission package](docs/submission.md) · [Current deployment’s source SHA](https://neuanhnoiconyeu.github.io/handshake-application-journey/release-commit.txt)
