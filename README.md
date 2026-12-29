@@ -1,49 +1,138 @@
 # Application Journey
 
-Application Journey is an unofficial, student-side Handshake feature prototype for tracking internship applications after submission. It brings recorded progress, application updates, deadlines, and next actions into one workflow. **Prototype with made-up data.**
+![Application Journey wordmark and a three-step progress motif in teal and dark ink](docs/assets/application-journey-banner.png)
 
-## Live demo
+An unofficial student-side Handshake prototype that brings recorded recruitment progress, actionable updates, and deadlines into one view. **Prototype with made-up data.**
 
-[Open the live prototype](https://neuanhnoiconyeu.github.io/handshake-application-journey/) · [Watch the 18-second walkthrough](docs/evidence/p5/release-walkthrough.webm)
+**[Open the live demo](https://neuanhnoiconyeu.github.io/handshake-application-journey/)** · [Watch the 18-second walkthrough](docs/evidence/p5/release-walkthrough.webm)
 
-![Job Tracker with Northstar Labs' assessment, deadline, recorded milestones, and the made-up data disclosure](docs/evidence/submission-cover.png)
+[![Hosted Verify and deploy workflow status](https://github.com/neuanhnoiconyeu/handshake-application-journey/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/neuanhnoiconyeu/handshake-application-journey/actions/workflows/ci.yml?query=branch%3Amain)
+
+**83 passing automated checks** (47 Vitest tests and 36 Playwright test executions) · **91.6%** domain branch coverage
+
+## Product preview
+
+[![Job Tracker and the Northstar Labs assessment drawer, showing the deadline, recorded recruitment milestones, and made-up-data disclosure](docs/evidence/submission-cover.png)](docs/evidence/submission-cover.png)
+
+The assessment drawer connects the latest update to its source, timeline, deadline, and next action.
+
+<details>
+<summary>More product screens</summary>
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/evidence/p5/notification-center.png"><img width="400" src="docs/evidence/p5/notification-center.png" alt="Notification Center with an unread Northstar Labs assessment invitation"></a><br><strong>Assessment notification</strong><br>An unread invitation opens the matching application.</td>
+    <td width="50%" valign="top"><a href="docs/evidence/p5/interview-drawer.png"><img width="400" src="docs/evidence/p5/interview-drawer.png" alt="Recruitment timeline and activity feed for two recorded interview rounds"></a><br><strong>Recruitment timeline</strong><br>Recorded interview rounds appear separately.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/evidence/p5/follow-up-reminder.png"><img width="400" src="docs/evidence/p5/follow-up-reminder.png" alt="Application drawer with a scheduled follow-up reminder and a UTC date field"></a><br><strong>Follow-up reminder</strong><br>A saved UTC date stays with the application.</td>
+    <td width="50%" valign="top"><a href="docs/evidence/p5/mobile-tracker.png"><img width="400" src="docs/evidence/p5/mobile-tracker.png" alt="Job Tracker on a narrow viewport with search, filters, and stacked application cards"></a><br><strong>Mobile tracker</strong><br>Filters and application cards reflow on a 390 px screen.</td>
+  </tr>
+</table>
+</details>
+
+The [motion walkthrough](docs/evidence/p4-1/after-interactions.webm) shows the custom dropdown, filtering and sorting, notification arrival, and the handoff from the inbox into the application drawer.
+
+<details>
+<summary>Show the 3-second motion preview</summary>
+
+![The tracker moves into Notifications, then the assessment invitation opens the Northstar Labs drawer](docs/assets/notification-to-drawer.gif)
+
+</details>
 
 ## Why post-application tracking
 
-The project owner repeatedly checked internship applications for status changes and had limited visibility into how far each application had progressed. Post-application tracking directly addressed that experience and gave the prototype one focused workflow. The discovery phase also considered saved-job organization, eligibility filters, and recruiting messages. Those areas involve different student tasks or broader integrations, so the owner kept the scope on understanding and acting on submitted applications. Comprehensive Handshake recruitment-stage notification coverage remains unverified. [Product discovery](docs/product-discovery.md)
+The project owner repeatedly checked internship applications for updates and had limited visibility into detailed recruitment progress. Post-application tracking addressed both problems in one workflow. Saved-job organization, eligibility filters, and recruiting messages involve different tasks or broader integrations. The prototype focuses on helping students understand a recorded update and act on it. Comprehensive Handshake recruitment-stage notification coverage remains unverified. [Product discovery](docs/product-discovery.md)
 
 ## Features
 
-- **Job Tracker** shows eight fictional opportunities with search, sort, stage filters, an Action needed filter, and derived counts.
-- **Application drawer** shows recorded recruitment milestones, chronological history, event sources, deadlines, and tasks. Student-reported stages and simulated employer events have distinct labels. Skipped stages remain absent from the timeline.
-- **Notifications and simulation** let a reviewer trigger a deterministic assessment invitation and open the relevant application directly. Completing the assessment leaves the recruitment stage unchanged, and repeating the simulation preserves one event, task, and notice.
-- **Follow-up reminders** can be scheduled, edited, or cancelled for individual applications. Due reminders appear while the prototype is open.
+- **Enhanced Job Tracker** combines search, sorting, stage filters, and an Action needed view across eight fictional opportunities.
+- **Application Detail Drawer** brings together the current stage, chronological history, source attribution, deadlines, and task completion.
+- **Recruitment Lifecycle and Status Reporting** support skipped stages, advancing interview rounds, and validated student-reported updates alongside distinctly labeled simulated employer events.
+- **Actionable Notifications** use a deterministic assessment scenario to create one event, one task, and one unread notice. Opening the notice leads directly to the application.
+- **Follow-up Reminders** let students set, edit, or cancel an application-specific date. Due reminders surface in the open prototype.
+- **Responsive and Accessible Interactions** include keyboard-operable dropdowns, modal focus restoration, and system reduced-motion support.
 
 ## Try the assessment workflow
 
-1. In Tracker, open **Prototype controls** and choose **Simulate assessment update**. Northstar Labs moves from Under Review to Assessment.
-2. Open **Notifications → Applications** and choose the assessment invitation.
-3. Inspect the drawer’s milestone timeline, event source, deadline, and next action.
-4. Select **Mark complete**. The application remains at Assessment.
-5. Optionally set a **Follow-up reminder** for January 6, 2027 UTC. Reload to check that changes persist.
-6. Choose **Reset demo** under Prototype controls to restore the initial fixtures.
+1. In Tracker, open **Prototype controls** and choose **Simulate assessment update**.
+2. Open **Notifications → Applications** and choose Northstar Labs’ assessment invitation.
+3. Inspect the drawer’s timeline, source, and deadline. Select **Mark complete**. The task changes to completed while the application remains at Assessment.
+4. Optionally schedule a **Follow-up reminder** for January 6, 2027 UTC. Reload to check persistence.
+5. Choose **Reset demo** under Prototype controls to restore the initial fixtures.
 
-## Technical architecture
+## System architecture
 
-React and TypeScript render the tracker, drawer, and notification center. Vite builds a static site with relative assets and hash routes. CSS Modules provide the shared design tokens and responsive layout. Motion for React handles layout and interaction transitions and responds to the system’s reduced-motion preference.
-
-The `src/domain/` reducer validates recruitment transitions and applies related updates together. The tracker and drawer derive the current stage from the latest recorded event. Runtime Zod validation checks the versioned snapshot before restoring it from `localStorage`. Invalid snapshots recover to the eight deterministic fixtures, and storage failures fall back to memory. Reset clears only the prototype’s storage key.
-
-```text
-Under Review → recorded assessment event → Assessment in tracker and drawer
-                         └─ assessment task with deadline + unread notice
+```mermaid
+flowchart TB
+    accTitle: Application Journey data flow
+    accDescr: The React UI dispatches commands through JourneyProvider. The reducer validates stage changes and updates a snapshot used by selectors and the LocalStorage adapter.
+    UI["React UI"] -->|Commands| Store["JourneyProvider store"]
+    Store --> Reducer["Reducer"]
+    Mock["Mock assessment"] --> Reducer
+    Reducer -->|Checks| Policy["Transition policy"]
+    Reducer -->|Commits| Snapshot["Snapshot<br/>Event history<br/>Notification state"]
+    Snapshot --> Selectors["Derived selectors"]
+    Selectors --> UI
+    Snapshot --> Storage["LocalStorage adapter"]
+    Storage -.->|Startup| Store
 ```
 
-### Engineering decision
+**Engineering decision.** The latest accepted event determines an application’s stage and provenance. The reducer commits the assessment event, task, and notice together, so the tracker and drawer read the same update. This makes consistency and duplicate-replay tests possible without a browser or server. At startup, the LocalStorage adapter validates the snapshot’s shape with Zod Mini and checks event order and references. Invalid snapshots restore the fixtures, and storage failures fall back to memory. [Transition policy](src/domain/transitions.ts) · [Storage adapter](src/data/storage.ts)
 
-The event history is the source of truth for stage and provenance. A pure reducer can apply and test the assessment event, task, and notice as one change. Independent stage values in the tracker, drawer, and inbox would each need synchronization. Reconstructing the current stage from events requires validating chronology and transitions when restoring state. The browser-local model also leaves cross-device synchronization and corrections outside the scope of the prototype.
+### Recruitment lifecycle
 
-## Run locally
+```mermaid
+stateDiagram-v2
+    accTitle: Allowed recruitment stage transitions
+    accDescr: Applications can start Saved or Applied, skip stages, repeat assessments, or advance interview rounds. Hired, Rejected, Withdrawn, and Offer Declined are terminal.
+    state "Saved" as SAVED
+    state "Applied" as APPLIED
+    state "Under Review" as REVIEW
+    state "Assessment" as ASSESSMENT
+    state "Interview" as INTERVIEW
+    state "Offer" as OFFER
+    state "Hired" as HIRED
+    state "Rejected" as REJECTED
+    state "Withdrawn" as WITHDRAWN
+    state "Offer Declined" as OFFER_DECLINED
+    state Close <<choice>>
+
+    [*] --> SAVED
+    [*] --> APPLIED
+    SAVED --> APPLIED
+    APPLIED --> REVIEW
+    APPLIED --> ASSESSMENT
+    APPLIED --> INTERVIEW
+    APPLIED --> OFFER
+    APPLIED --> Close
+    REVIEW --> ASSESSMENT
+    REVIEW --> INTERVIEW
+    REVIEW --> OFFER
+    REVIEW --> Close
+    ASSESSMENT --> ASSESSMENT: Repeat assessment
+    ASSESSMENT --> INTERVIEW
+    ASSESSMENT --> OFFER
+    ASSESSMENT --> Close
+    INTERVIEW --> INTERVIEW: Advance round
+    INTERVIEW --> ASSESSMENT
+    INTERVIEW --> OFFER
+    INTERVIEW --> Close
+    OFFER --> HIRED
+    OFFER --> OFFER_DECLINED
+    OFFER --> Close
+    Close --> REJECTED
+    Close --> WITHDRAWN
+```
+
+An application can jump from Applied straight to Interview or Offer. A return to Interview still requires a round number above the last recorded round. The diamond groups the Rejected and Withdrawn transitions shared by submitted, nonterminal applications. Hired, Rejected, Withdrawn, and Offer Declined are terminal. The validator also allows a simulated employer event to confirm a matching prior self-report at a nonterminal stage, including a matching interview round.
+
+## Stack and engineering quality
+
+- **Interface and build** · React, TypeScript, Vite, CSS Modules, and Motion for React.
+- **State and persistence** · React reducer and Context, Zod Mini runtime validation, and browser LocalStorage. Static hosting on GitHub Pages.
+- **Verification** · Vitest, Playwright, and GitHub Actions. The release passed its production build and hosted workflow. Browser coverage included Chromium, Firefox, and Playwright WebKit, with responsive checks from 320 to 1920 CSS px and keyboard and reduced-motion flows. Five local headless production runs measured 16.7–16.8 ms p95 frame gaps. [Verified release run](https://github.com/neuanhnoiconyeu/handshake-application-journey/actions/runs/52425869817) · [Release verification and performance](docs/release-readiness.md)
+
+## Quick start
 
 Use Node.js 24 LTS or later and npm.
 
@@ -63,20 +152,16 @@ npx playwright install chromium firefox webkit
 npm run test:e2e
 ```
 
-`npm run preview` serves the production build. For the existing GitHub repository, a push to `main` builds and tests the exact commit before deploying `dist/` to GitHub Pages. The deployed `release-commit.txt` identifies the source revision.
+`npm run preview` serves the production build. GitHub Actions verifies and builds pushes to `main` before publishing `dist/`. [Current deployment’s source SHA](https://neuanhnoiconyeu.github.io/handshake-application-journey/release-commit.txt)
 
-## AI tools and workflow
+## AI collaboration
 
-OpenAI Codex assisted with implementation, testing, and documentation. UI/UX Pro Max, Design System, and UI Styling skills guided the design and interaction reviews.
+OpenAI Codex assisted with product implementation, testing, and documentation. UI/UX Pro Max, Design System, and UI Styling guided interface reviews. The repository presentation also used the Design and Banner Design skills.
 
-The workflow used approved phase boundaries, local checkpoint commits, and owner review before advancing. Engineering gates required executed tests and builds. Separate experience gates required browser inspection and owner approval of the interface and motion. Public evidence used fictional data, private references stayed local, and publishing required explicit authorization.
+The owner set phase boundaries and reviewed local checkpoints. Engineering gates required executed tests and builds. Visual and motion gates required browser inspection and owner approval. Verification claims relied on recorded results, evidence used fictional data, private references stayed local, and publication required explicit authorization.
 
-The first application drawer passed its functional checks, but the owner found it looked like structured documentation. P3.2 introduced a compact header, structured next-action cards, visible recruitment milestones, a human-readable activity feed, and shorter timestamps. That made the current stage and next action easier to find while retaining the approved behavior. [Before](docs/evidence/p3-2/before-assessment.png) · [After](docs/evidence/p3-2/after-assessment.png) · [P3.2 checkpoint](https://github.com/neuanhnoiconyeu/handshake-application-journey/commit/6ca0e81)
+**A design the owner changed.** The first drawer passed its functional checks, but the owner said it read like structured documentation. In P3.2 they asked for a compact header, an actionable task card, a visible milestone timeline, a readable activity feed, and shorter timestamps. Codex implemented that direction to make the current stage and next action easier to find. [Before](docs/evidence/p3-2/before-assessment.png) · [After](docs/evidence/p3-2/after-assessment.png) · [P3.2 checkpoint](https://github.com/neuanhnoiconyeu/handshake-application-journey/commit/6ca0e81)
 
-## Testing and limitations
+## Limitations and privacy
 
-The release passed local checks and hosted CI, including 47 Vitest tests and 36 Playwright executions across Chromium, Firefox, and Playwright WebKit. P5 measured 91.6% domain branch coverage. Checks covered the keyboard-only demo, reduced motion, storage recovery, 320–1920 CSS pixel layouts, and Chromium zoom. Five local headless production runs measured 16.7–16.8 ms p95 frame gaps and zero Long Tasks in those samples. The public deployment passed the assessment walkthrough in four fresh browser contexts. [Release verification](docs/release-readiness.md)
-
-All data is fictional. This prototype has no real Handshake integration or employer communication. State stays in the browser, and follow-up reminders require the app to be open. Usability targets with students, real screen-reader behavior, native Safari, and physical touch devices remain unverified. [Scope](docs/mvp-scope.md) · [Phase status](docs/phase-status.md)
-
-[Submission package](docs/submission.md) · [Current deployment’s source SHA](https://neuanhnoiconyeu.github.io/handshake-application-journey/release-commit.txt)
+All opportunities and events are fictional. The prototype has no real account integration, production backend, or employer communication. Changes stay in the local browser, and follow-up reminders require the app to be open. The demo clock and employer scenario are deterministic. Usability targets with students, real screen-reader behavior, native Safari, and physical touch devices remain unverified. [Scope](docs/mvp-scope.md) · [Phase status](docs/phase-status.md) · [Submission package](docs/submission.md)
