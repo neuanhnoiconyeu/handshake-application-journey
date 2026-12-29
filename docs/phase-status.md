@@ -169,10 +169,10 @@ The [public demo](https://neuanhnoiconyeu.github.io/handshake-application-journe
 
 ## P6.2 — Visual refinement, owner-approved
 
-Checkpoint `0994df1` moved the app to Inter, neutral surfaces, green-black controls and lime accents. The owner approved it and requested P6.3. It is local and not deployed.
+Checkpoint `0994df1` moved the app to Inter, neutral surfaces, green-black controls and lime accents. The owner approved it and requested P6.3. It was released with P6.3.
 
-## P6.3 — Presentation synchronization, awaiting owner approval
+## P6.3 — Presentation synchronization — COMPLETE
 
 The banner, submission cover, README screenshots, motion GIF and walkthrough were recaptured from a production build of `0994df1` whose asset hashes match the approved build. New captures are in [evidence/p6-3](evidence/p6-3/); earlier evidence is unchanged. App source and tests are unchanged.
 
-The public site still serves `915c136` with the previous identity. Pushing `main` triggers deployment, so it waits for owner approval.
+The owner approved the release. `102dcd1` passed hosted verification and deployment ([run](https://github.com/neuanhnoiconyeu/handshake-application-journey/actions/runs/52434003579)). On the public site, asset hashes matched the approved build, the release tests passed in Chromium, Firefox and Playwright WebKit, navigation checks passed at 1440, 768, 390 and 320 px, and retaken screenshots matched the committed ones pixel for pixel.

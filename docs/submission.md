@@ -19,6 +19,6 @@ Copy the line below as written. **366 characters**, including spaces and the liv
 I chose post-application tracking because I kept checking my internship applications and still had limited visibility into their progress. Application Journey brings recorded milestones, actionable updates, deadlines, and follow-up reminders into one student-side prototype using fictional data. Demo: https://neuanhnoiconyeu.github.io/handshake-application-journey/
 ```
 
-The cover and recording show checkpoint `0994df1`. Submit them after the live site is redeployed with that visual identity, so they match the demo.
+The cover and recording match the deployed visual identity.
 
 The owner can upload the cover, paste the repository URL and description, and submit through Handshake. See the [release verification and remaining manual checks](release-readiness.md#p6-production-release).

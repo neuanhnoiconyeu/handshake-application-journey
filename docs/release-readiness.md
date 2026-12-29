@@ -130,9 +130,10 @@ The workflow deploys only verified pushes to the existing repository’s `main` 
 
 ## P6.3 presentation synchronization
 
-Local only; not pushed or deployed. The live site serves `915c136`. App source and tests match checkpoint `0994df1`, and the capture build's asset hashes match the approved build.
+Released. The live site served [`102dcd1`](https://github.com/neuanhnoiconyeu/handshake-application-journey/commit/102dcd16e77ea1dc0545d06d1af38924b221e59d) from [this verified run](https://github.com/neuanhnoiconyeu/handshake-application-journey/actions/runs/52434003579); the [source marker](https://neuanhnoiconyeu.github.io/handshake-application-journey/release-commit.txt) reports the current commit. App source and tests match checkpoint `0994df1`, and the capture build's asset hashes match the approved build.
 
 - **Assets.** Banner, 1440 × 900 [submission cover](evidence/submission-cover.png), [screenshots and 17-second walkthrough](evidence/p6-3/), and README motion GIF. Cover and screenshots come from the running app with fictional data. Earlier evidence is unchanged.
 - **Checks.** Lint, format check, typecheck, 47 Vitest tests (91.6% domain branch coverage), build, and 36 Playwright executions passed.
 - **README.** Rendered locally with marked, Mermaid 11.12.2 and GitHub's markdown CSS at 1440, 768, 390 and 320 px: both diagrams rendered, with no horizontal overflow, broken image or missing alt text. Relative links resolve and 18 external links returned HTTP 200. This approximates GitHub's renderer.
+- **Production.** Deployed asset hashes matched the approved build. Six release test executions against the public URL (Chromium, Firefox, Playwright WebKit) passed. Inter and the new colors applied, with no console errors, failed requests or horizontal overflow at 1440, 768, 390 and 320 px. Nine retaken screenshots, including the cover, matched the committed files pixel for pixel.
 - **Privacy.** The added text and new media contain fictional data only. Commit identity is the GitHub no-reply address.
