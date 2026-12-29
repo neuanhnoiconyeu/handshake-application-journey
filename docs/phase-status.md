@@ -157,6 +157,10 @@ P5 reviewed the 15-page local PRD, the approved design and motion documentation,
 
 **Engineering PASS.** Lockfile install, lint, formatting, typecheck, production build, 47 Vitest tests and 36 Playwright executions passed. The browser matrix has 32 Chromium, two Firefox and two WebKit executions. Coverage was 91.60% for domain branches. Browser checks exercised corruption, reset and quota failure, and detected zero production console, request or asset failures in the critical journey. The local privacy review found no release blocker.
 
-**Experience PENDING owner approval.** The candidate was checked at 1920, 1440, 1280, 1024, 768, 390 and 320 CSS px and at 200% and 400% Chromium zoom. The keyboard-only demonstration and axe scans passed. Manual screen-reader speech verification remains blocked in this session. Native Safari and physical devices remain open.
+**Experience approved by the owner at `caee7c6`.** The candidate was checked at 1920, 1440, 1280, 1024, 768, 390 and 320 CSS px and at 200% and 400% Chromium zoom. The keyboard-only demonstration and axe scans passed. Manual screen-reader speech verification remains blocked in this session. Native Safari and physical devices remain open.
 
 See the [release readiness report](release-readiness.md) for the exact matrix, defects, performance measurements, privacy audit, recommended P6 checks and evidence. The [local production preview](http://localhost:5173/) is ready for review.
+
+## P6 — Production release verification
+
+The owner approved the P5 candidate and authorized publication of the reviewed source and deployment to GitHub Pages. Product code remains at the approved baseline. The Pages workflow verifies the exact `main` commit before uploading its `dist/` output. The deployment exposes `release-commit.txt` for source traceability. Hosted verification and the submission package are pending.

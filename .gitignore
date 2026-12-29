@@ -4,6 +4,8 @@ coverage/
 playwright-report/
 test-results/
 *.local
+.env
+.env.*
 
 # Owner-supplied local references
 /docs/Handshake_Application_Journey_PRD_and_Development_Plan.pdf

@@ -7,8 +7,8 @@ Application Journey is an unofficial student-side prototype. The owner approved 
 | Gate | Status | Evidence |
 |---|---|---|
 | Engineering | PASS locally | Primary and alternate lifecycle paths, persistence and recovery, all automated checks, static build, three-engine release smoke checks and local privacy audit. |
-| Experience | PENDING owner review | Responsive, keyboard, contrast, reduced-motion and motion-interruption checks passed for the sampled paths. Review the recordings and screenshots. Real screen-reader speech and physical-device behavior remain open. |
-| Release | Awaiting P6 authorization | Public repository, hosted CI, production URL, anonymous hosted smoke test and submission are P6 work. |
+| Experience | Owner approved at `caee7c6` | Responsive, keyboard, contrast, reduced-motion and motion-interruption checks passed for the sampled paths. Real screen-reader speech and physical-device behavior remain open. |
+| Release | P6 verification in progress | The owner authorized publication of the reviewed source and deployment to GitHub Pages. Hosted verification and the submission package are pending. |
 
 ## Scope and defect fixes
 
