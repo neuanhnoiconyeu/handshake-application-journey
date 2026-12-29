@@ -1,39 +1,52 @@
-/* Primitives and semantic roles shared by the shell and tracker. */
+/* Latin Inter Variable from Fontsource 6.0.1, distributed under the SIL OFL. */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+/* Primitives and semantic roles shared by the application. */
 :root {
   --paper: #ffffff;
-  --mist: #f5f7f6;
-  --ink: #18333b;
-  --evergreen: #245b52;
-  --teal: #147d78;
+  --neutral: #f3f3f3;
+  --ink: #102729;
+  --green-black: #142b25;
+  --lime: #d0fa48;
 
-  --surface-page: var(--mist);
+  --surface-page: var(--paper);
   --surface-panel: var(--paper);
-  --surface-subtle: #f8faf9;
-  --surface-hover: #f1f6f3;
-  --surface-selected: #e5f1eb;
-  --surface-pressed: #d8e9e1;
+  --surface-subtle: var(--neutral);
+  --surface-hover: #f7f7f7;
+  --surface-selected: #e8ebe6;
+  --surface-pressed: #e0e4dc;
+  --surface-accent: #eff4dd;
+  --surface-scrim: color-mix(in srgb, var(--ink) 32%, transparent);
   --motion-fast: 120ms;
   --motion-standard: 180ms;
   --motion-emphasized: 250ms;
   --motion-ease: cubic-bezier(0.2, 0, 0, 1);
   --motion-settle: var(--motion-ease);
   --text-primary: var(--ink);
-  --text-secondary: #496167;
-  --text-disabled: #657570;
-  --text-accent: #21574d;
+  --text-secondary: #4c5552;
+  --text-disabled: #656c68;
+  --text-accent: #203a35;
   --text-on-brand: var(--paper);
-  --border-subtle: #dce5e1;
-  --border-control: #718b82;
-  --focus-ring: #126d67;
-  --brand-surface: var(--evergreen);
-  --brand-rule: var(--teal);
+  --border-subtle: #dfe1dd;
+  --border-control: #747b76;
+  --focus-ring: #50661e;
+  --brand-surface: var(--green-black);
+  --brand-surface-hover: #293e37;
+  --brand-rule: var(--lime);
+  --accent-indicator: #53691e;
 
-  --status-neutral-bg: #edf1f1;
-  --status-neutral-text: #43575d;
+  --status-neutral-bg: #eee;
+  --status-neutral-text: var(--text-secondary);
   --status-blue-bg: #e9f1fa;
   --status-blue-text: #285479;
-  --status-teal-bg: #e4f3ee;
-  --status-teal-text: #20584c;
+  --status-teal-bg: #e7f0ee;
+  --status-teal-text: #27534d;
   --status-amber-bg: #fff1d9;
   --status-amber-text: #774a06;
   --status-purple-bg: #f1ebfa;
@@ -43,15 +56,21 @@
   --status-red-bg: #faebeb;
   --status-red-text: #823e44;
 
-  --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ui: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --text-small: 0.8125rem;
   --text-label: 0.875rem;
   --text-body: 1rem;
   --text-section: 1.25rem;
-  --text-title: clamp(2rem, 4vw, 2.875rem);
-  --text-count: 1.625rem;
+  --text-title: clamp(2rem, 3.25vw, 2.625rem);
+  --text-count: 1.75rem;
   --line-body: 1.5;
-  --line-heading: 1.12;
+  --line-compact: 1.4;
+  --line-heading: 1.17;
+  --tracking-heading: -0.018em;
+  --tracking-title: -0.032em;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
 
   --space-4: 0.25rem;
   --space-8: 0.5rem;

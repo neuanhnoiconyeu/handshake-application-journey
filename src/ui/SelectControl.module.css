@@ -10,7 +10,7 @@
   background: var(--surface-panel);
   color: var(--text-primary);
   font-size: var(--text-label);
-  font-weight: 570;
+  font-weight: var(--weight-medium);
   text-align: start;
   transition:
     background-color var(--motion-fast) var(--motion-ease),
@@ -72,7 +72,7 @@
 }
 .option[aria-selected="true"] {
   color: var(--text-accent);
-  font-weight: 670;
+  font-weight: var(--weight-semibold);
 }
 .option[data-active="true"],
 .option:hover {

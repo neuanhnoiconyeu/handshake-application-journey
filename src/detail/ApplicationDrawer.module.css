@@ -31,7 +31,7 @@
 }
 
 .drawer::backdrop {
-  background: rgb(24 51 59 / 0.32);
+  background: var(--surface-scrim);
   opacity: 0;
   transition:
     opacity var(--motion-standard) var(--motion-settle),
@@ -54,7 +54,7 @@
 
 .panel {
   min-block-size: 100%;
-  background: var(--surface-page);
+  background: var(--surface-subtle);
   --detail-heading-size: 1.5rem;
   --detail-section-size: 1rem;
 }
@@ -82,14 +82,15 @@
   border-radius: var(--radius-panel);
   background: var(--brand-surface);
   color: var(--text-on-brand);
-  font-weight: 720;
-  letter-spacing: -0.025em;
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-heading);
 }
 .identityText h2 {
   margin: 0;
   font-size: var(--detail-heading-size);
   line-height: var(--line-heading);
-  letter-spacing: -0.04em;
+  letter-spacing: var(--tracking-title);
+  font-weight: var(--weight-bold);
   overflow-wrap: anywhere;
 }
 .identityText p {
@@ -153,7 +154,7 @@
 .section h3 {
   margin: 0 0 var(--space-8);
   font-size: var(--detail-section-size);
-  font-weight: 680;
+  font-weight: var(--weight-bold);
 }
 .section p {
   margin: var(--space-4) 0 0;
@@ -205,11 +206,11 @@
 }
 .actionCopy .deadline {
   color: var(--status-amber-text);
-  font-weight: 660;
+  font-weight: var(--weight-semibold);
 }
 .actionCopy .actionState {
   color: var(--text-accent);
-  font-weight: 650;
+  font-weight: var(--weight-semibold);
 }
 
 .milestones,
@@ -266,7 +267,7 @@
     color var(--motion-standard) var(--motion-ease);
 }
 .milestoneName {
-  font-weight: 650;
+  font-weight: var(--weight-semibold);
   align-self: center;
   transition: color var(--motion-standard) var(--motion-ease);
 }
@@ -329,7 +330,7 @@
   background: var(--surface-panel);
   color: var(--text-accent);
   font-size: var(--text-label);
-  font-weight: 650;
+  font-weight: var(--weight-semibold);
 }
 .disclosureButton span {
   flex: 1;
@@ -364,7 +365,7 @@
 .form label {
   display: grid;
   gap: var(--space-4);
-  font-weight: 620;
+  font-weight: var(--weight-semibold);
   font-size: var(--text-label);
 }
 .form input,
@@ -389,7 +390,7 @@
   color: var(--text-on-brand);
   border-color: transparent;
   font-size: var(--text-small);
-  font-weight: 670;
+  font-weight: var(--weight-semibold);
 }
 @media (hover: hover) and (pointer: fine) {
   .close:hover,
@@ -398,7 +399,7 @@
     background: var(--surface-hover);
   }
   .primary:hover {
-    background: var(--text-accent);
+    background: var(--brand-surface-hover);
   }
 }
 .button:active,

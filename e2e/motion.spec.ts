@@ -13,9 +13,9 @@ test("desktop controls, rows and the stage picker give reversible feedback", asy
   const chevron = stage.locator("span").last();
 
   await nav.hover();
-  await expect(nav).toHaveCSS("text-decoration-color", "rgb(33, 87, 77)");
+  await expect(nav).toHaveCSS("text-decoration-color", "rgb(32, 58, 53)");
   await row.hover();
-  await expect(row).toHaveCSS("background-color", "rgb(248, 250, 249)");
+  await expect(row).toHaveCSS("background-color", "rgb(243, 243, 243)");
   await action.hover();
   await expect(row).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await page.mouse.down();

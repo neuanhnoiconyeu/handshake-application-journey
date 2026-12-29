@@ -14,8 +14,9 @@
 .heading h2 {
   margin: 0;
   font-size: var(--text-title);
-  letter-spacing: -0.045em;
+  letter-spacing: var(--tracking-title);
   line-height: var(--line-heading);
+  font-weight: var(--weight-bold);
 }
 .heading p {
   margin: var(--space-8) 0 0;
@@ -29,7 +30,7 @@
   align-items: center;
   gap: var(--space-8);
   font-size: var(--text-label);
-  font-weight: 650;
+  font-weight: var(--weight-semibold);
   padding: var(--space-8) var(--space-12);
   border-radius: var(--radius-control);
   background: var(--surface-panel);
@@ -94,7 +95,7 @@
   margin: 0;
   color: var(--text-primary);
   font-size: var(--text-body);
-  font-weight: 680;
+  font-weight: var(--weight-bold);
 }
 .noticeGroup h3,
 .reminderGroup h3 {
@@ -155,7 +156,7 @@
   color: var(--text-accent);
   background: var(--surface-selected);
   font-size: var(--text-label);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
 }
 .itemBody {
   min-inline-size: 0;
@@ -174,15 +175,16 @@
   color: var(--text-secondary);
 }
 .employer {
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   color: var(--text-accent);
 }
 .date {
   white-space: nowrap;
 }
 .itemTitle {
-  line-height: 1.3;
+  line-height: var(--line-compact);
   font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
 }
 .role,
 .detail {
@@ -207,19 +209,19 @@
 .completed {
   color: var(--status-amber-text);
   font-size: var(--text-small);
-  font-weight: 660;
+  font-weight: var(--weight-semibold);
 }
 .completed {
   color: var(--text-accent);
 }
 .readState {
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 .unreadDot {
   display: inline-block;
   inline-size: 0.45rem;
   block-size: 0.45rem;
-  background: var(--brand-rule);
+  background: var(--accent-indicator);
   border-radius: 50%;
   opacity: 0;
   transition: opacity var(--motion-fast) var(--motion-ease);
@@ -231,7 +233,7 @@
   align-self: center;
   color: var(--text-accent);
   font-size: var(--text-small);
-  font-weight: 650;
+  font-weight: var(--weight-semibold);
   gap: var(--space-8);
 }
 .empty {
