@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { LayoutGroup, useReducedMotion } from "motion/react";
+import { LayoutGroup } from "motion/react";
 import * as m from "motion/react-m";
-import { settle } from "../ui/motion";
+import { settle, useReducedMotion } from "../ui/motion";
 import { DateLabel, sourceLabels } from "../detail/DrawerContent";
 import {
   selectDueReminders,

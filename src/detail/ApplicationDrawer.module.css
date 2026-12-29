@@ -432,6 +432,14 @@
     padding-inline: var(--space-16);
   }
 }
+@media (height < 30rem) {
+  .drawer {
+    scroll-padding-block-start: var(--space-16);
+  }
+  .header {
+    position: relative;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .drawer,
   .drawer::backdrop,

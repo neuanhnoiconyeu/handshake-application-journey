@@ -77,6 +77,55 @@ describe("versioned snapshot storage", () => {
     expect(loadSnapshot(storage).status).toBe("invalid");
   });
 
+  it("rejects an unsupported version even when the rest of the snapshot is valid", () => {
+    const storage = makeStorage();
+    storage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...createSeed(), schemaVersion: 2 }),
+    );
+    expect(loadSnapshot(storage)).toEqual({
+      snapshot: createSeed(),
+      status: "invalid",
+    });
+  });
+
+  it("rejects a persisted notice whose application is missing", () => {
+    const storage = makeStorage();
+    const { snapshot } = journeyReducer(
+      { snapshot: createSeed(), error: undefined, persistence: "save" },
+      { type: "simulateAssessment" },
+    );
+    snapshot.applications = snapshot.applications.filter(
+      ({ id }) => id !== "A1",
+    );
+    storage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+    expect(loadSnapshot(storage)).toEqual({
+      snapshot: createSeed(),
+      status: "invalid",
+    });
+  });
+
+  it.each(["", "duplicate", "wrong-owner"])(
+    "rejects a corrupt stage event (%s) in an otherwise valid history",
+    (problem) => {
+      const storage = makeStorage();
+      const snapshot = createSeed();
+      const first = snapshot.applications[0];
+      const second = snapshot.applications[1];
+      const event = first?.events[0];
+      const otherEvent = second?.events[0];
+      if (!event || !otherEvent || !second)
+        throw new Error("Missing fixture events");
+      if (problem === "wrong-owner") event.applicationId = second.id;
+      else event.id = problem === "duplicate" ? otherEvent.id : "";
+      storage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+      expect(loadSnapshot(storage)).toEqual({
+        snapshot: createSeed(),
+        status: "invalid",
+      });
+    },
+  );
+
   it("recovers when storage reads, writes, or removal fail", () => {
     const deny = vi.fn(() => {
       throw new Error("Storage denied");

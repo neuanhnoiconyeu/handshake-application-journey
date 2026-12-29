@@ -1,6 +1,6 @@
 # Product discovery
 
-**P0 discovery approved by the owner.** Based on the owner brief, the [approved PRD and Technical Development Plan](Handshake_Application_Journey_PRD_and_Development_Plan.pdf), and public documentation reviewed December 28, 2026.
+**P0 discovery approved by the owner.** Based on the owner brief, the local approved PRD and Technical Development Plan, and public documentation reviewed December 28, 2026.
 
 ## Evidence and its limits
 

@@ -44,3 +44,9 @@ All includes application updates and due local reminders. Applications shows rec
 | Motion and verification | Respect reduced motion and provide visible controls for every action. Rehearse the complete path with keyboard, screen reader, reduced motion and narrow layout. Record actual results after a prototype exists. |
 
 References for the accessibility checks are [WCAG 2.2](https://www.w3.org/TR/WCAG22/) and the [WAI modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+
+## P5 release adjustments
+
+Below 30 rem of viewport height the drawer header scrolls with the content so a long title and employer can fit alongside keyboard access to forms. At typical heights the drawer retains its sticky header. A rejected terminal update leaves focus on its submit control. An accepted terminal update removes the form and focuses the visible Application history heading. The Notifications link keeps the count in its accessible name and preserves the visual placement of the bell.
+
+The [release audit](release-readiness.md#experience-and-accessibility) records the measured reflow, zoom, keyboard and axe checks and the remaining manual assistive technology review.

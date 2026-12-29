@@ -1,7 +1,6 @@
 import { useRef } from "react";
-import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
-import { settle } from "../ui/motion";
+import { settle, useReducedMotion } from "../ui/motion";
 import type { Application, Stage, StageEvent } from "../domain/types";
 import { Icon } from "../ui/Icon";
 import { stageLabels } from "../tracker/trackerView";

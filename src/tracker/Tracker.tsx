@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import type { Snapshot, Stage } from "../domain/types";
 import { Icon } from "../ui/Icon";
 import { SelectControl } from "../ui/SelectControl";
-import { settle } from "../ui/motion";
+import { settle, useReducedMotion } from "../ui/motion";
 import {
   defaultFilters,
   stageFilters,

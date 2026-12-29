@@ -42,6 +42,32 @@ const allowed: Record<Stage, Stage[]> = {
 };
 
 describe("recruitment transition contract", () => {
+  it("rejects duplicate event IDs and histories with a non-system origin", () => {
+    const prior = createSeed().applications[0]?.events[0];
+    if (!prior) throw new Error("Missing fixture event");
+    expect(transitionProblem([prior], prior)).toMatch(/already exists/);
+    expect(
+      transitionProblem([], { ...prior, source: "self_reported" }),
+    ).toMatch(/system event/);
+  });
+
+  it("rejects round annotations on other stages and fractional interview rounds", () => {
+    const prior = createSeed().applications[0]?.events.at(-1);
+    if (!prior) throw new Error("Missing fixture event");
+    const event: StageEvent = {
+      ...prior,
+      id: "test-event",
+      from: prior.to,
+      to: "ASSESSMENT",
+      occurredAt: DEMO_CLOCK,
+      round: 1,
+    };
+    expect(transitionProblem([prior], event)).toMatch(/positive integer/);
+    expect(
+      transitionProblem([prior], { ...event, to: "INTERVIEW", round: 1.5 }),
+    ).toMatch(/positive integer/);
+  });
+
   it.each(stageSchema.options)(
     "enforces the PRD transition row for %s",
     (from) => {
@@ -191,6 +217,56 @@ describe("demo reducer", () => {
     expect(application(closed, "A2").actions).toMatchObject([
       { state: "cancelled" },
     ]);
+  });
+
+  it("preserves the snapshot when a closed application receives a stale task or reminder command", () => {
+    const initial = initialState();
+    const offer = application(initial, "A4");
+    const action = offer.actions[0];
+    if (!action) throw new Error("Missing offer action");
+    const closed = journeyReducer(initial, {
+      type: "reportStage",
+      applicationId: offer.id,
+      stage: "OFFER_DECLINED",
+      occurredAt: DEMO_CLOCK,
+    });
+    expect(deriveStage(application(closed, offer.id))).toBe("OFFER_DECLINED");
+    const lateTask = journeyReducer(closed, {
+      type: "completeAction",
+      applicationId: offer.id,
+      actionId: action.id,
+    });
+    expect(lateTask.snapshot).toBe(closed.snapshot);
+    expect(lateTask.error).toMatch(/unavailable/);
+    const lateReminder = journeyReducer(closed, {
+      type: "scheduleReminder",
+      applicationId: offer.id,
+      date: "2027-01-07",
+    });
+    expect(lateReminder.snapshot).toBe(closed.snapshot);
+    expect(lateReminder.error).toMatch(/cannot be scheduled/);
+  });
+
+  it("rejects invalid or future reports and preserves a conflicting employer simulation", () => {
+    const initial = initialState();
+    const report = {
+      type: "reportStage",
+      applicationId: "A1",
+      stage: "INTERVIEW",
+    } as const;
+    for (const occurredAt of ["not a date", "2027-01-06T15:00:00Z"]) {
+      const invalid = journeyReducer(initial, { ...report, occurredAt });
+      expect(invalid.snapshot).toBe(initial.snapshot);
+      expect(invalid.error).toMatch(/on or before/);
+    }
+    const advanced = journeyReducer(initial, {
+      ...report,
+      occurredAt: DEMO_CLOCK,
+    });
+    const rejected = journeyReducer(advanced, { type: "simulateAssessment" });
+    expect(rejected.snapshot).toBe(advanced.snapshot);
+    expect(rejected.error).toMatch(/conflicts/);
+    expect(selectUnread(rejected.snapshot)).toEqual([]);
   });
 
   it("rejects duplicate reports while accepting a later assessment event", () => {

@@ -1,8 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
-import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
-import { fade } from "../ui/motion";
+import { fade, useReducedMotion } from "../ui/motion";
 import { resolveApplication, selectUnread } from "../domain/selectors";
 import { ApplicationDrawer } from "../detail/ApplicationDrawer";
 import { NotificationCenter } from "../notifications/NotificationCenter";
@@ -29,6 +28,7 @@ function AppHeader({
   unread: number;
   onNavigate: (screen: Screen, event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
+  const badgeCount = unread > 99 ? "99+" : unread;
   return (
     <>
       <header className={styles.header}>
@@ -68,10 +68,11 @@ function AppHeader({
               aria-label={
                 unread === 0
                   ? "Notifications"
-                  : `Notifications, ${unread} unread`
+                  : `Notifications, ${badgeCount} unread`
               }
               onClick={(event) => onNavigate("notifications", event)}
             >
+              Notifications{" "}
               <span className={styles.navIcon}>
                 <Icon name="bell" />
                 <span
@@ -79,10 +80,9 @@ function AppHeader({
                   className={styles.badge}
                   data-visible={unread > 0}
                 >
-                  {unread > 0 ? (unread > 99 ? "99+" : unread) : ""}
+                  {unread > 0 ? badgeCount : ""}
                 </span>
               </span>
-              Notifications
             </a>
           </nav>
         </div>

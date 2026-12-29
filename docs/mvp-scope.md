@@ -1,6 +1,6 @@
 # MVP scope
 
-The owner approved this scope at the P0 review. The baseline is the [approved PRD and Technical Development Plan](Handshake_Application_Journey_PRD_and_Development_Plan.pdf), especially pages 4–10 and 13. See [product discovery](product-discovery.md) for the evidence and limits on novelty claims.
+The owner approved this scope at the P0 review against pages 4–10 and 13 of the local PRD and Technical Development Plan. See [product discovery](product-discovery.md) for the evidence and limits on novelty claims.
 
 ## Goal and constraints
 

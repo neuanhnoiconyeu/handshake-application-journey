@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const stageSchema = z.enum([
   "SAVED",
@@ -13,73 +13,72 @@ export const stageSchema = z.enum([
   "WITHDRAWN",
 ]);
 
-const identifier = z.string().min(1);
-export const timestampSchema = z.iso.datetime().refine((value) => {
-  const date = new Date(value);
-  return Number.isFinite(date.getTime());
-});
+const nonEmptyString = z.string().check(z.minLength(1));
+export const timestampSchema = z.iso
+  .datetime()
+  .check(z.refine((value) => Number.isFinite(Date.parse(value))));
 
 export const eventSchema = z.strictObject({
-  id: identifier,
-  applicationId: identifier,
-  from: stageSchema.optional(),
+  id: nonEmptyString,
+  applicationId: nonEmptyString,
+  from: z.optional(stageSchema),
   to: stageSchema,
   occurredAt: timestampSchema,
   source: z.enum(["system", "simulated_employer", "self_reported"]),
-  round: z.number().int().positive().optional(),
-  note: z.string().optional(),
-  scenarioKey: identifier.optional(),
+  round: z.optional(z.int().check(z.positive())),
+  note: z.optional(z.string()),
+  scenarioKey: z.optional(nonEmptyString),
 });
 
 export const actionSchema = z.strictObject({
-  id: identifier,
-  applicationId: identifier,
-  relatedEventId: identifier,
+  id: nonEmptyString,
+  applicationId: nonEmptyString,
+  relatedEventId: nonEmptyString,
   kind: z.enum(["assessment", "interview", "offer", "follow_up"]),
-  title: z.string().min(1),
-  dueAt: timestampSchema.optional(),
+  title: nonEmptyString,
+  dueAt: z.optional(timestampSchema),
   state: z.enum(["open", "completed", "cancelled"]),
   source: eventSchema.shape.source,
-  completedAt: timestampSchema.optional(),
+  completedAt: z.optional(timestampSchema),
 });
 
 const applicationSchema = z.strictObject({
-  id: identifier,
-  employerId: identifier,
-  role: z.string().min(1),
-  location: z.string().min(1),
+  id: nonEmptyString,
+  employerId: nonEmptyString,
+  role: nonEmptyString,
+  location: nonEmptyString,
   createdAt: timestampSchema,
-  events: z.array(eventSchema).nonempty(),
+  events: z.array(eventSchema).check(z.minLength(1)),
   actions: z.array(actionSchema),
-  reminder: z
-    .strictObject({
-      id: identifier,
-      applicationId: identifier,
+  reminder: z.optional(
+    z.strictObject({
+      id: nonEmptyString,
+      applicationId: nonEmptyString,
       dueAt: timestampSchema,
       state: z.enum(["scheduled", "dismissed", "completed"]),
       createdAt: timestampSchema,
-      firedAt: timestampSchema.optional(),
+      firedAt: z.optional(timestampSchema),
       source: z.literal("self_reported"),
-    })
-    .optional(),
+    }),
+  ),
 });
 
 const employerSchema = z.strictObject({
-  id: identifier,
-  displayName: z.string().min(1),
-  initials: z.string().min(1),
-  colorToken: z.string().min(1),
+  id: nonEmptyString,
+  displayName: nonEmptyString,
+  initials: nonEmptyString,
+  colorToken: nonEmptyString,
 });
 
 const notificationSchema = z.strictObject({
-  id: identifier,
-  applicationId: identifier,
-  eventId: identifier,
+  id: nonEmptyString,
+  applicationId: nonEmptyString,
+  eventId: nonEmptyString,
   category: z.literal("application"),
-  title: z.string().min(1),
-  detail: z.string().min(1),
+  title: nonEmptyString,
+  detail: nonEmptyString,
   createdAt: timestampSchema,
-  readAt: timestampSchema.optional(),
+  readAt: z.optional(timestampSchema),
 });
 
 export const snapshotSchema = z.strictObject({
@@ -87,7 +86,7 @@ export const snapshotSchema = z.strictObject({
   applications: z.array(applicationSchema),
   employers: z.array(employerSchema),
   notifications: z.array(notificationSchema),
-  processedScenarioKeys: z.array(identifier),
+  processedScenarioKeys: z.array(nonEmptyString),
   demoClock: timestampSchema,
 });
 

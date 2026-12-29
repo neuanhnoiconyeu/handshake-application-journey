@@ -1,3 +1,21 @@
+import { useSyncExternalStore } from "react";
+
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const preference = window.matchMedia?.(reducedMotionQuery);
+  preference?.addEventListener("change", onChange);
+  return () => preference?.removeEventListener("change", onChange);
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia?.(reducedMotionQuery).matches ?? false;
+}
+
+export function useReducedMotion() {
+  return useSyncExternalStore(subscribeToReducedMotion, prefersReducedMotion);
+}
+
 export const spring = {
   fast: { type: "spring", stiffness: 500, damping: 40, mass: 0.7 },
   standard: { type: "spring", stiffness: 320, damping: 34, mass: 0.8 },

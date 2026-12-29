@@ -4,3 +4,7 @@ coverage/
 playwright-report/
 test-results/
 *.local
+
+# Owner-supplied local references
+/docs/Handshake_Application_Journey_PRD_and_Development_Plan.pdf
+/docs/references/

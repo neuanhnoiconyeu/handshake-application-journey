@@ -2,7 +2,7 @@
 
 ## P0 — COMPLETE
 
-The owner approved the MVP and UX direction and authorized P1. All 15 pages of the [PRD and Technical Development Plan](Handshake_Application_Journey_PRD_and_Development_Plan.pdf) were reviewed, including the five written screenshot observations. The baseline was `main` at `d82f1db` with only `README.md` tracked.
+The owner approved the MVP and UX direction and authorized P1. All 15 pages of the local PRD and Technical Development Plan were reviewed, including the five written screenshot observations. The baseline was `main` at `d82f1db` with only `README.md` tracked.
 
 | Criterion | Status | Evidence |
 |---|---|---|
@@ -128,7 +128,7 @@ Verified development preview is [localhost port 5173](http://localhost:5173/). T
 
 **P5 after approval.** Run screen-reader and cross-browser checks for inbox, focus restoration, drawer and reminders. Audit storage recovery and privacy, test the full keyboard and small-screen journeys, and measure rendering on representative hardware before making any smoothness claims. Keep P5 and release work behind their approval gates.
 
-**Stop gate.** P4 is complete locally and awaits owner visual approval. P5 has not started.
+The owner requested P4.1 at the P4 visual review.
 
 ## P4.1 — Interaction and motion revision
 
@@ -149,4 +149,14 @@ The owner requested a motion revision at baseline `3893070`. The tracker, Notifi
 | Drawer select and reflow | [390 px](evidence/p4-1/mobile-drawer.png) · [320 px](evidence/p4-1/reflow-drawer.png) |
 | Inbox | [Selected category and unread notice](evidence/p4-1/inbox-filter.png) |
 
-Verified development preview is [localhost port 5173](http://localhost:5173/). Stop for owner review. P5 has not started.
+The owner approved P4 and P4.1 at `69c23aa` and authorized P5.
+
+## P5 — Release candidate verified locally
+
+P5 reviewed the 15-page local PRD, the approved design and motion documentation, and the source, tests and evidence at `69c23aa`. The release candidate fixes the Notifications label order, live reduced-motion changes, a short-viewport drawer focus obstruction, and focus after rejected or accepted terminal stage reports. The existing Zod dependency's Mini entry point reduced the production payload while retaining validation. The public documentation and ignore rules keep owner references local.
+
+**Engineering PASS.** Lockfile install, lint, formatting, typecheck, production build, 47 Vitest tests and 36 Playwright executions passed. The browser matrix has 32 Chromium, two Firefox and two WebKit executions. Coverage was 91.60% for domain branches. Browser checks exercised corruption, reset and quota failure, and detected zero production console, request or asset failures in the critical journey. The local privacy review found no release blocker.
+
+**Experience PENDING owner approval.** The candidate was checked at 1920, 1440, 1280, 1024, 768, 390 and 320 CSS px and at 200% and 400% Chromium zoom. The keyboard-only demonstration and axe scans passed. Manual screen-reader speech verification remains blocked in this session. Native Safari and physical devices remain open.
+
+See the [release readiness report](release-readiness.md) for the exact matrix, defects, performance measurements, privacy audit, recommended P6 checks and evidence. The [local production preview](http://localhost:5173/) is ready for review.

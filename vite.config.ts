@@ -20,5 +20,8 @@ export default defineConfig({
   },
   test: {
     include: ["test/**/*.test.{ts,tsx}"],
+    coverage: {
+      include: ["src/domain/**/*.ts"],
+    },
   },
 });

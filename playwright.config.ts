@@ -9,5 +9,17 @@ export default defineConfig({
     url: "http://127.0.0.1:4173",
   },
   use: { baseURL: "http://127.0.0.1:4173" },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    {
+      name: "firefox",
+      testMatch: "release.spec.ts",
+      use: { ...devices["Desktop Firefox"] },
+    },
+    {
+      name: "webkit",
+      testMatch: "release.spec.ts",
+      use: { ...devices["Desktop Safari"] },
+    },
+  ],
 });

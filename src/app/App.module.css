@@ -90,6 +90,7 @@
 .navIcon {
   display: inline-flex;
   position: relative;
+  order: -1;
 }
 
 .badge {

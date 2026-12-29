@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
-import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useJourney } from "../app/store";
 import { latestEvent } from "../domain/selectors";
@@ -11,7 +10,7 @@ import { StatusChip } from "../tracker/Tracker";
 import { stageLabels } from "../tracker/trackerView";
 import { Icon } from "../ui/Icon";
 import { SelectControl } from "../ui/SelectControl";
-import { settle } from "../ui/motion";
+import { settle, useReducedMotion } from "../ui/motion";
 import {
   ActionCards,
   ActivityFeed,
@@ -27,7 +26,7 @@ const reportStages = stageSchema.options
   .map((stage) => ({ value: stage, label: stageLabels[stage] }));
 
 function drawerPart(
-  reduced: boolean | null,
+  reduced: boolean,
   delay: number,
   y: number,
   preset: "standard" | "emphasized" = "standard",
@@ -45,9 +44,14 @@ function ReportForm({ application }: { application: Application }) {
   const [stage, setStage] = useState<Stage | "">("");
   const [stageMissing, setStageMissing] = useState(false);
   const [submittedAtCount, setSubmittedAtCount] = useState<number>();
+  const closed = isTerminal(latestEvent(application).to);
   const saved =
     submittedAtCount !== undefined &&
     application.events.length > submittedAtCount;
+
+  useLayoutEffect(() => {
+    if (closed && saved) document.getElementById("detail-history")?.focus();
+  }, [closed, saved]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,9 +65,6 @@ function ReportForm({ application }: { application: Application }) {
     const value = String(values.get("occurredAt"));
     const occurredAt = new Date(`${value}Z`);
     if (Number.isNaN(occurredAt.getTime())) return;
-    if (isTerminal(parsed.data)) {
-      event.currentTarget.closest("section")?.querySelector("h3")?.focus();
-    }
     setSubmittedAtCount(application.events.length);
     dispatch({
       type: "reportStage",
@@ -76,12 +77,15 @@ function ReportForm({ application }: { application: Application }) {
     });
   }
 
-  if (isTerminal(latestEvent(application).to)) {
+  if (closed) {
     return saved ? <p role="status">Stage update recorded.</p> : null;
   }
 
   return (
-    <>
+    <section className={styles.section} aria-labelledby="detail-report">
+      <h3 id="detail-report" className="visuallyHidden">
+        Record a stage update
+      </h3>
       <button
         type="button"
         className={styles.disclosureButton}
@@ -173,7 +177,7 @@ function ReportForm({ application }: { application: Application }) {
           </form>
         </div>
       </div>
-    </>
+    </section>
   );
 }
 
@@ -340,16 +344,13 @@ export function ApplicationDrawer({
               aria-labelledby="detail-history"
               {...drawerPart(reduced, 0.085, 5, "emphasized")}
             >
-              <h3 id="detail-history">Application history</h3>
+              <h3 id="detail-history" tabIndex={-1}>
+                Application history
+              </h3>
               <ActivityFeed events={application.events} />
             </m.section>
             <FollowUpReminder application={application} />
-            <section className={styles.section} aria-labelledby="detail-report">
-              <h3 id="detail-report" tabIndex={-1} className="visuallyHidden">
-                Record a stage update
-              </h3>
-              <ReportForm application={application} />
-            </section>
+            <ReportForm application={application} />
           </div>
         ) : (
           <p className={styles.section}>

@@ -24,7 +24,7 @@ Motion for React owns spring movement, layout projection and short content entra
 | Standard | 320 | 34 | 0.8 | Dropdown, tracker rows, notices and milestones |
 | Emphasized | 260 | 32 | 1 | Drawer activity entrance |
 
-The opacity easing is `cubic-bezier(0.22, 1, 0.36, 1)` over 120 ms. CSS retains the 120, 180 and 250 ms tokens for direct feedback. Preset values represent the local checkpoint and await visual approval.
+The opacity easing is `cubic-bezier(0.22, 1, 0.36, 1)` over 120 ms. CSS retains the 120, 180 and 250 ms tokens for direct feedback. The owner approved these presets at `69c23aa`.
 
 | Interaction | P4.1 behavior |
 |---|---|
@@ -61,3 +61,9 @@ An earlier P4.1 development run reached an 83.4 ms frame gap and recorded one 92
 | CSS, gzip | 6.76 kB | 6.83 kB | +0.07 kB |
 
 Vite emits a separate 158.61 kB Motion chunk (56.05 kB gzip) so the library is cacheable independently. The initial page preloads that chunk. See the [baseline recording](evidence/p4-1/before-interactions.webm) and [P4.1 recording](evidence/p4-1/after-interactions.webm).
+
+## P5 — Release regression checks
+
+The P4.1 spring presets and drawer choreography remain approved. Motion components read the media-query preference on first render and subscribe while the app is open. Chromium, Firefox and Playwright WebKit confirmed that the popup and modal remained usable after switching to reduced motion during a session. Chromium also sampled the filter indicator's changing position and width during a normal transition and checked the settled state after rapid category changes.
+
+The [P5 production measurements](release-readiness.md#performance-and-bundles) cover five runs with video disabled. The production preview preloads the same Motion feature set. The validation import accounts for the measurable bundle reduction.

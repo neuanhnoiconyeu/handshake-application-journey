@@ -1,9 +1,8 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { Icon } from "./Icon";
-import { settle } from "./motion";
+import { settle, useReducedMotion } from "./motion";
 import styles from "./SelectControl.module.css";
 
 type Option<Value extends string> = { value: Value; label: string };
